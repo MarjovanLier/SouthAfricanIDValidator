@@ -7,7 +7,6 @@ namespace MarjovanLier\SouthAfricanIDValidator\Internal;
 use MarjovanLier\StringManipulation\StringManipulation;
 
 use function ctype_digit;
-use function strlen;
 
 /**
  * Validates the YYMMDD date of birth in a South African ID number.
@@ -32,7 +31,9 @@ final readonly class DateOfBirth
      */
     public static function isValid(string $date): bool
     {
-        if (strlen($date) !== 6 || !ctype_digit($date)) {
+        // The date parser throws on a NUL byte. The length needs no check: a date that the parser can format
+        // back to the same eight characters has exactly six digits after the century.
+        if (!ctype_digit($date)) {
             return false;
         }
 

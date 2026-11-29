@@ -1,0 +1,17 @@
+[
+    {
+        "testClass": "Feature\\ComplianceValidationLocaleTest",
+        "test": "crossBorderCompliance",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            }
+        ]
+    }
+]

@@ -78,6 +78,35 @@ final class ExtractCitizenshipTest extends TestCase
     }
 
     /**
+     * Tests extractCitizenship with every other invalid citizenship digit (4-9).
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function extractCitizenshipWithEveryInvalidDigit(): void
+    {
+        foreach (['4', '5', '6', '7', '8', '9'] as $digit) {
+            $this->assertNull(
+                SouthAfricanIDValidator::extractCitizenship("8001015009{$digit}87"),
+                sprintf('Citizenship digit %s should return null', $digit),
+            );
+        }
+    }
+
+    /**
+     * Tests that extractCitizenship reads only the citizenship digit and does not validate the ID.
+     *
+     * Records current behaviour: a bad checksum still gives the citizenship.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function extractCitizenshipDoesNotValidate(): void
+    {
+        $this->assertSame('permanent_resident', SouthAfricanIDValidator::extractCitizenship('8001015009180'));
+    }
+
+    /**
      * Tests extractCitizenship with invalid ID length.
      *
      * @throws ExpectationFailedException

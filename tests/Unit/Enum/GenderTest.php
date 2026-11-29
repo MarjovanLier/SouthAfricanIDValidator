@@ -76,4 +76,16 @@ final class GenderTest extends TestCase
         // At the boundary (male)
         $this->assertSame(Gender::Male, Gender::fromSequenceNumber(sequenceNumber: 5000));
     }
+
+    /**
+     * Tests numbers outside 0000-9999, which an ID cannot hold but the method accepts.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function fromSequenceNumberOutOfRange(): void
+    {
+        $this->assertSame(Gender::Female, Gender::fromSequenceNumber(sequenceNumber: -1));
+        $this->assertSame(Gender::Male, Gender::fromSequenceNumber(sequenceNumber: 10_000));
+    }
 }

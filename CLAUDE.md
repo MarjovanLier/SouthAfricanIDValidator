@@ -23,7 +23,7 @@ Enums use static factory methods (fromDigit, fromSequenceNumber).
 ## Quality Standards
 
 - **100% line coverage** enforced by PHPUnit config (non-negotiable)
-- **90% mutation score** enforced by Infection
+- **100% mutation score** (MSI and covered MSI) enforced by Infection; reshape code that only has equivalent mutants
 - **PHPStan level max** with bleeding edge, strict, deprecation and PHPUnit rules, every exception checked
 - **Psalm error level 1**, **Phan** with every applicable plugin, **mago** lint (every applicable rule) and analyse
 - **PHPMD** every ruleset; only StaticAccess is excluded (static public API)
@@ -38,7 +38,7 @@ Enums use static factory methods (fromDigit, fromSequenceNumber).
 ```bash
 composer tests                  # Run ALL quality checks (required before commit)
 composer test:phpunit           # Unit tests + 100% coverage
-composer test:infection         # Mutation testing (90% MSI)
+composer test:infection         # Mutation testing (100% MSI)
 composer test:phpstan           # Static analysis (level max)
 composer test:psalm             # Static analysis (error level 1)
 composer test:mago              # mago fmt --check, lint, analyze
@@ -71,6 +71,7 @@ composer test:composer-validate # Composer validation
 - Assertions use `$this->assertX()`; PHPUnit calls take positional arguments (`@no-named-arguments`)
 - Edge cases: historical dates (1800s), boundary conditions, invalid inputs
 - Dedicated mutation killer tests for hard-to-kill mutants
+- `tests/Golden/fixtures/` holds one JSON golden file per class in `tests/Unit` and `tests/Feature`, for a later port to Rust: every library call each test and data set makes, with its result. `GoldenFileTest` replays them and fails when a test or data set has no case, so run `composer golden:record` in the same change as the test and commit the fixture diff. Tests must not read the clock or random numbers, so recording twice gives the same files. The format is in the `GoldenFileTest` and `GoldenEncoder` docblocks
 
 ## CI/CD
 

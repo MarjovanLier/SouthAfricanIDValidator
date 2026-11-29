@@ -9,7 +9,6 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Exception;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use Random\RandomException;
 
 use function array_filter;
 use function array_map;
@@ -18,7 +17,6 @@ use function in_array;
 use function max;
 use function memory_get_usage;
 use function microtime;
-use function random_int;
 use function sprintf;
 use function str_pad;
 use function substr;
@@ -95,7 +93,6 @@ final class BulkValidationPerformanceTest extends TestCase
      *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws RandomException
      */
     #[Test]
     public function memoryUsageDuringBulkValidation(): void
@@ -105,8 +102,10 @@ final class BulkValidationPerformanceTest extends TestCase
 
         // Validate 1000 IDs and track memory
         for ($i = 0; $i < 1000; $i++) {
+            // A fixed spread of 13-digit numbers, not random ones, so the golden file for this test can be
+            // recorded again.
             $idNumber = str_pad(
-                (string) random_int(min: 1_000_000_000_000, max: 9_999_999_999_999),
+                (string) (1_000_000_000_000 + (($i * 7_777_777_777_777) % 9_000_000_000_000)),
                 length: 13,
                 pad_string: '0',
                 pad_type: STR_PAD_LEFT,

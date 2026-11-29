@@ -29,6 +29,12 @@ final class ConvertLegacyToModernNonLegacyTest extends TestCase
 
         $result = SouthAfricanIDValidator::convertLegacyToModern($legacyId, modernIndicator: 10);
         $this->assertNull($result, 'Invalid modern indicator 10 should return null');
+
+        $result = SouthAfricanIDValidator::convertLegacyToModern($legacyId, modernIndicator: 0);
+        $this->assertNull($result, 'Invalid modern indicator 0 should return null');
+
+        $result = SouthAfricanIDValidator::convertLegacyToModern($legacyId, modernIndicator: -8);
+        $this->assertNull($result, 'Invalid modern indicator -8 should return null');
     }
 
     /**

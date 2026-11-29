@@ -1,0 +1,178 @@
+[
+    {
+        "testClass": "Unit\\IsValidCitizenshipDigitTest",
+        "test": "validEleventhCharacter",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "0"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                    "case": "SouthAfricanCitizen",
+                    "value": "south_african_citizen"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "1"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                    "case": "PermanentResident",
+                    "value": "permanent_resident"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "2"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                    "case": "Refugee",
+                    "value": "refugee"
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidCitizenshipDigitTest",
+        "test": "invalidEleventhCharacter",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "3"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "4"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "5"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "6"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "7"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "8"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "9"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "A"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "B"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "Z"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidCitizenshipDigitTest",
+        "test": "validLengthIdNumber",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "9"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "0"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                    "case": "SouthAfricanCitizen",
+                    "value": "south_african_citizen"
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidCitizenshipDigitTest",
+        "test": "distinguishTenthFromEleventhCharacter",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                "method": "fromDigit",
+                "arguments": [
+                    "0"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                    "case": "SouthAfricanCitizen",
+                    "value": "south_african_citizen"
+                }
+            }
+        ]
+    }
+]

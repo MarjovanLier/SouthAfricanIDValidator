@@ -75,11 +75,8 @@ final readonly class Luhn
             $digit = (int) $reversed[$position];
 
             if (($position % 2) === $doubledRemainder) {
-                $digit *= 2;
-
-                if ($digit > 9) {
-                    $digit -= 9;
-                }
+                // Doubling 5 or more gives two digits, and their sum is the doubled value minus 9.
+                $digit = $digit >= 5 ? ($digit * 2) - 9 : $digit * 2;
             }
 
             $sum += $digit;

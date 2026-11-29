@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
 use InvalidArgumentException;
+use Iterator;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Exception;
 use PHPUnit\Framework\ExpectationFailedException;
@@ -179,5 +181,46 @@ final class ExtractInfoTest extends TestCase
         $this->assertFalse($idValidationResult->offsetGet('valid'), 'ID should be invalid');
         $this->assertNull($idValidationResult->offsetGet('date_components'), 'Date components should be null');
         $this->assertNull($idValidationResult->offsetGet('gender'), 'Gender should be null');
+    }
+
+    /**
+     * Tests the race indicator and legacy flag that extractInfo reports for each race digit.
+     *
+     * @throws ExpectationFailedException
+     * @throws InvalidArgumentException
+     */
+    #[Test]
+    #[DataProvider('provideRaceDigits')]
+    public function extractInfoReportsEachRaceDigit(string $digit, string $raceIndicator, bool $isLegacy): void
+    {
+        $prefix = "80010150090{$digit}";
+        $idNumber = $prefix . ConvertLegacyToModernTest::calculateLuhnChecksum($prefix);
+
+        $idValidationResult = SouthAfricanIDValidator::extractInfo($idNumber);
+
+        $this->assertTrue($idValidationResult->offsetGet('valid'), 'ID should be valid');
+        $this->assertSame($raceIndicator, $idValidationResult->offsetGet('race_indicator'));
+        $this->assertSame($isLegacy, $idValidationResult->offsetGet('is_legacy'));
+    }
+
+    /**
+     * Provides each race digit with the race indicator value and legacy flag it maps to.
+     *
+     * @return Iterator<string, array{string, string, bool}>
+     *
+     * @psalm-impure
+     */
+    public static function provideRaceDigits(): Iterator
+    {
+        yield 'digit 0 is white' => ['0', 'white', true];
+        yield 'digit 1 is cape coloured' => ['1', 'cape_coloured', true];
+        yield 'digit 2 is malay' => ['2', 'malay', true];
+        yield 'digit 3 is griqua' => ['3', 'griqua', true];
+        yield 'digit 4 is chinese' => ['4', 'chinese', true];
+        yield 'digit 5 is indian' => ['5', 'indian', true];
+        yield 'digit 6 is other asian' => ['6', 'other_asian', true];
+        yield 'digit 7 is other coloured' => ['7', 'other_coloured', true];
+        yield 'digit 8 is unspecified' => ['8', 'unspecified', false];
+        yield 'digit 9 is unknown' => ['9', 'unknown', false];
     }
 }

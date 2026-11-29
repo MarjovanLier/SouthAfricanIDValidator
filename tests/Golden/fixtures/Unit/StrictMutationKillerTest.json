@@ -1,0 +1,436 @@
+[
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "dateRequiringEighteenHundredsCentury",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "850101"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "convertLegacyRequiresIntCastForBitShift",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    8
+                ],
+                "result": "8001015009087"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "doubledDigitNineNotReduced",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    8
+                ],
+                "result": "8001015009087"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "checksumMustBeCastToString",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    8
+                ],
+                "result": "8001015009087"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    9
+                ],
+                "result": "8001015009095"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "genderStringVersusIntComparison",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001010999084"
+                ],
+                "result": "female"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001014999089"
+                ],
+                "result": "female"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001015000083"
+                ],
+                "result": "male"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001019999089"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "duplicatesRequiresStrictStringComparison",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "wouldBeDuplicates",
+                "arguments": [
+                    "8001015009087",
+                    "8001015009095"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "wouldBeDuplicates",
+                "arguments": [
+                    "8001015009087",
+                    "8001025009084"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "extractInfoRequiresStrictComparisons",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractInfo",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "01"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "01"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [
+                    "valid"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "01"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [
+                    "date_components"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "80"
+                        },
+                        {
+                            "key": "month",
+                            "value": "01"
+                        },
+                        {
+                            "key": "day",
+                            "value": "01"
+                        }
+                    ]
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractInfo",
+                "arguments": [
+                    "8001015009088"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                },
+                "arguments": [
+                    "valid"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                },
+                "arguments": [
+                    "date_components"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractInfo",
+                "arguments": [
+                    "8001015009387"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractInfo",
+                "arguments": [
+                    "800101500908"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\StrictMutationKillerTest",
+        "test": "allLengthChecksMustBeStrict",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "800101500908"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "80010150090877"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "800101"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "80010"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "8001011"
+                ],
+                "result": false
+            }
+        ]
+    }
+]

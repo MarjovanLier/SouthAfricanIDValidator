@@ -1,0 +1,268 @@
+[
+    {
+        "testClass": "Unit\\DTO\\DateComponentsImmutabilityTest",
+        "test": "offsetSetThrowsException",
+        "dataSet": "string offset and value",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetSet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "year",
+                    "90"
+                ],
+                "throws": {
+                    "class": "BadMethodCallException",
+                    "message": "Cannot set \"year\" to \"90\": DateComponents is immutable."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsImmutabilityTest",
+        "test": "offsetSetThrowsException",
+        "dataSet": "integer offset and value",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetSet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    0,
+                    99
+                ],
+                "throws": {
+                    "class": "BadMethodCallException",
+                    "message": "Cannot set \"0\" to \"99\": DateComponents is immutable."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsImmutabilityTest",
+        "test": "offsetSetThrowsException",
+        "dataSet": "array value shows type",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetSet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "year",
+                    [
+                        "invalid"
+                    ]
+                ],
+                "throws": {
+                    "class": "BadMethodCallException",
+                    "message": "Cannot set \"year\" to \"array\": DateComponents is immutable."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsImmutabilityTest",
+        "test": "offsetUnsetThrowsException",
+        "dataSet": "string offset",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetUnset",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "year"
+                ],
+                "throws": {
+                    "class": "BadMethodCallException",
+                    "message": "Cannot unset \"year\": DateComponents is immutable."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsImmutabilityTest",
+        "test": "offsetUnsetThrowsException",
+        "dataSet": "integer offset",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetUnset",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    0
+                ],
+                "throws": {
+                    "class": "BadMethodCallException",
+                    "message": "Cannot unset \"0\": DateComponents is immutable."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsImmutabilityTest",
+        "test": "offsetUnsetThrowsException",
+        "dataSet": "object offset shows type",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetUnset",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    {
+                        "object": "stdClass",
+                        "properties": []
+                    }
+                ],
+                "throws": {
+                    "class": "BadMethodCallException",
+                    "message": "Cannot unset \"object\": DateComponents is immutable."
+                }
+            }
+        ]
+    }
+]

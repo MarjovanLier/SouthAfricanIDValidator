@@ -1,0 +1,310 @@
+[
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateWithAllValidIds",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009087",
+                        "8001015009095",
+                        "8001015009004"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009087,
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009095,
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009004,
+                            "value": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateWithMixedIds",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009087",
+                        "1234567890123",
+                        "800101500908",
+                        "8001015009095"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009087,
+                            "value": true
+                        },
+                        {
+                            "key": 1234567890123,
+                            "value": false
+                        },
+                        {
+                            "key": 800101500908,
+                            "value": false
+                        },
+                        {
+                            "key": 8001015009095,
+                            "value": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateWithInvalidCitizenship",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009087",
+                        "8001015009387"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009087,
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009387,
+                            "value": null
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateWithEmptyArray",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    []
+                ],
+                "result": []
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateWithDuplicateIds",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009087",
+                        "8001015009087",
+                        "8001015009095"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009087,
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009095,
+                            "value": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateWithNonStringValues",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009087",
+                        "8001015009095"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009087,
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009095,
+                            "value": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateHandlesMixedTypesInternally",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009087",
+                        123,
+                        "8001015009095"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009087,
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009095,
+                            "value": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidatePreservesOriginalFormat",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "80-01-01 5009-087",
+                        "8001015009095"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "80-01-01 5009-087",
+                            "value": true
+                        },
+                        {
+                            "key": 8001015009095,
+                            "value": true
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateAllNullReturns",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "8001015009381",
+                        "8701105800383",
+                        "9012315000385"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 8001015009381,
+                            "value": null
+                        },
+                        {
+                            "key": 8701105800383,
+                            "value": null
+                        },
+                        {
+                            "key": 9012315000385,
+                            "value": null
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\BatchValidateTest",
+        "test": "batchValidateAllInvalid",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "batchValidate",
+                "arguments": [
+                    [
+                        "1234567890123",
+                        "800101500908",
+                        "NOTANID",
+                        "1111111111111"
+                    ]
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": 1234567890123,
+                            "value": false
+                        },
+                        {
+                            "key": 800101500908,
+                            "value": false
+                        },
+                        {
+                            "key": "NOTANID",
+                            "value": false
+                        },
+                        {
+                            "key": 1111111111111,
+                            "value": false
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+]

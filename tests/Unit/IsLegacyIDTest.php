@@ -185,4 +185,21 @@ final class IsLegacyIDTest extends TestCase
 
         $this->assertFalse($result, 'Should return false for empty string');
     }
+
+    /**
+     * Tests that isLegacyID reads only the race digit and does not validate the ID.
+     *
+     * Records current behaviour: a 13-digit number with a bad date, citizenship digit or checksum is still
+     * reported by its race digit.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function isLegacyIdDoesNotValidate(): void
+    {
+        $this->assertTrue(SouthAfricanIDValidator::isLegacyID('1234567890123'), 'Bad date, race digit 2');
+        $this->assertTrue(SouthAfricanIDValidator::isLegacyID('8001015009000'), 'Bad checksum, race digit 0');
+        $this->assertTrue(SouthAfricanIDValidator::isLegacyID('8001015009307'), 'Citizenship 3, race digit 0');
+        $this->assertFalse(SouthAfricanIDValidator::isLegacyID('8001015009080'), 'Bad checksum, race digit 8');
+    }
 }

@@ -171,14 +171,18 @@ final readonly class SouthAfricanIDValidator
      */
     public static function convertLegacyToModern(string $legacyId, int $modernIndicator = 8): ?string
     {
-        $validationResult = self::luhnIDValidate($legacyId);
+        // Null (an invalid citizenship digit) counts as invalid.
+        $isValid = self::luhnIDValidate($legacyId) === true;
 
-        if ($validationResult !== true || !in_array($modernIndicator, [8, 9], strict: true)) {
+        if (!$isValid || !in_array($modernIndicator, [8, 9], strict: true)) {
             return null;
         }
 
-        // The digit positions read the raw input, as this method always has.
-        if (RaceIndicator::fromDigit($legacyId[11])?->isLegacy() !== true) {
+        // The digit positions read the raw input, as this method always has, so a formatting character can be
+        // there.
+        $isLegacy = RaceIndicator::fromDigit($legacyId[11])?->isLegacy() === true;
+
+        if (!$isLegacy) {
             return $legacyId;
         }
 
@@ -207,9 +211,10 @@ final readonly class SouthAfricanIDValidator
             return IDValidationResult::invalid();
         }
 
-        $validationResult = $identityNumber->validate();
+        // Null (an invalid citizenship digit) counts as invalid.
+        $isValid = $identityNumber->validate() === true;
 
-        if ($validationResult !== true) {
+        if (!$isValid) {
             return IDValidationResult::invalid();
         }
 
@@ -294,7 +299,13 @@ final readonly class SouthAfricanIDValidator
      */
     public static function isLegacyID(string $idNumber): bool
     {
-        return IdentityNumber::fromInput($idNumber)?->raceIndicator()?->isLegacy() === true;
+        $identityNumber = IdentityNumber::fromInput($idNumber);
+
+        if ($identityNumber === null) {
+            return false;
+        }
+
+        return $identityNumber->raceIndicator()->isLegacy();
     }
 
     /**

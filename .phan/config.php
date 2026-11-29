@@ -285,8 +285,9 @@ return [
     // can't be removed for whatever reason.
     // (e.g. `'@Test\.php$@'`, or `'@vendor/.*/(tests|Tests)/@'`)
     // Rector's stubs-rector directory redeclares PHPUnit and PHP core types (such as BackedEnum) for its own
-    // use, so parsing it would make Phan see two definitions of those types.
-    'exclude_file_regex' => '@^vendor/(.*/(tests?|Tests?)/|rector/rector/stubs-rector/)@',
+    // use, so parsing it would make Phan see two definitions of those types. Rector also bundles an unprefixed
+    // copy of nikic/php-parser, which the golden file recorder (tests/Golden/Recorder) uses from vendor/nikic.
+    'exclude_file_regex' => '@^vendor/(.*/(tests?|Tests?)/|rector/rector/stubs-rector/|rector/rector/vendor/nikic/)@',
 
     // A list of files that will be excluded from parsing and analysis
     // and will not be read at all.

@@ -1,0 +1,711 @@
+[
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "constructorAndProperties",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "property": "year",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [],
+                "result": "80"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "property": "month",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [],
+                "result": "01"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "property": "day",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [],
+                "result": "15"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "fromArray",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "fromArray",
+                "arguments": [
+                    {
+                        "map": [
+                            {
+                                "key": "year",
+                                "value": "95"
+                            },
+                            {
+                                "key": "month",
+                                "value": "12"
+                            },
+                            {
+                                "key": "day",
+                                "value": "25"
+                            }
+                        ]
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "95",
+                        "month": "12",
+                        "day": "25"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "property": "year",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "95",
+                        "month": "12",
+                        "day": "25"
+                    }
+                },
+                "arguments": [],
+                "result": "95"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "property": "month",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "95",
+                        "month": "12",
+                        "day": "25"
+                    }
+                },
+                "arguments": [],
+                "result": "12"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "property": "day",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "95",
+                        "month": "12",
+                        "day": "25"
+                    }
+                },
+                "arguments": [],
+                "result": "25"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "toArray",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "toArray",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "80"
+                        },
+                        {
+                            "key": "month",
+                            "value": "01"
+                        },
+                        {
+                            "key": "day",
+                            "value": "15"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetExists",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "year"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "month"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "day"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "invalid"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "YEAR"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    0
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetExists",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    null
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetValid",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "year"
+                ],
+                "result": "80"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "month"
+                ],
+                "result": "01"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "day"
+                ],
+                "result": "15"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetInvalid",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    "invalid"
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"invalid\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetWithNonStringOffset",
+        "dataSet": "integer offset shows integer",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    123
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"123\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetWithNonStringOffset",
+        "dataSet": "boolean offset shows 1",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    true
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"1\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetWithNonStringOffset",
+        "dataSet": "array offset shows type",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    [
+                        "invalid"
+                    ]
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"array\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetWithNonStringOffset",
+        "dataSet": "null offset shows type",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    null
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"NULL\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetWithNonStringOffset",
+        "dataSet": "false offset shows empty",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    false
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\DateComponentsTest",
+        "test": "offsetGetWithNonStringOffset",
+        "dataSet": "zero offset shows zero",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "offsetGet",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                },
+                "arguments": [
+                    0
+                ],
+                "throws": {
+                    "class": "InvalidArgumentException",
+                    "message": "Invalid offset \"0\". Valid offsets are: year, month, day."
+                }
+            }
+        ]
+    }
+]

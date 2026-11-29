@@ -9,7 +9,6 @@ use MarjovanLier\SouthAfricanIDValidator\Enum\Citizenship;
 use MarjovanLier\SouthAfricanIDValidator\Enum\Gender;
 use MarjovanLier\SouthAfricanIDValidator\Enum\RaceIndicator;
 
-use function ctype_digit;
 use function str_starts_with;
 use function strlen;
 use function substr;
@@ -41,10 +40,6 @@ final readonly class IdentityNumber
      */
     public static function sanitise(string $input): string
     {
-        if (ctype_digit($input)) {
-            return $input;
-        }
-
         $digits = '';
         $length = strlen($input);
 
@@ -73,11 +68,10 @@ final readonly class IdentityNumber
     {
         $digits = self::sanitise($input);
 
-        if (strlen($digits) !== 13) {
-            return null;
-        }
-
-        return new self($digits);
+        return match (strlen($digits)) {
+            13 => new self($digits),
+            default => null,
+        };
     }
 
     /**
@@ -146,9 +140,11 @@ final readonly class IdentityNumber
      *
      * @phpstan-pure
      */
-    public function raceIndicator(): ?RaceIndicator
+    public function raceIndicator(): RaceIndicator
     {
-        return RaceIndicator::fromDigit($this->digits[11]);
+        // fromDigit() returns null only for a non-digit and every position here holds a digit, so the fallback
+        // never applies. It narrows the type for the callers.
+        return RaceIndicator::fromDigit($this->digits[11]) ?? RaceIndicator::Unknown;
     }
 
     /**

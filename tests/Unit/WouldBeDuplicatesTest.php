@@ -117,6 +117,21 @@ final class WouldBeDuplicatesTest extends TestCase
     }
 
     /**
+     * Tests that wouldBeDuplicates compares digits only and does not validate the IDs.
+     *
+     * Records current behaviour: two 13-digit numbers with a bad date and checksum count as duplicates when
+     * their first 11 digits match.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function wouldBeDuplicatesDoesNotValidate(): void
+    {
+        $this->assertTrue(SouthAfricanIDValidator::wouldBeDuplicates(id1: '0000000000000', id2: '0000000000001'));
+        $this->assertFalse(SouthAfricanIDValidator::wouldBeDuplicates(id1: '0000000000000', id2: '0000000000100'));
+    }
+
+    /**
      * Tests wouldBeDuplicates with formatted IDs.
      *
      * @throws ExpectationFailedException

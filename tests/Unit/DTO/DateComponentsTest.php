@@ -76,6 +76,10 @@ final class DateComponentsTest extends TestCase
         $this->assertTrue($dateComponents->offsetExists('month'));
         $this->assertTrue($dateComponents->offsetExists('day'));
         $this->assertFalse($dateComponents->offsetExists('invalid'));
+        // Offsets are compared strictly, so case and type must match.
+        $this->assertFalse($dateComponents->offsetExists('YEAR'));
+        $this->assertFalse($dateComponents->offsetExists(0));
+        $this->assertFalse($dateComponents->offsetExists(offset: null));
     }
 
     /**
@@ -146,5 +150,9 @@ final class DateComponentsTest extends TestCase
         yield 'boolean offset shows 1' => [true, 'Invalid offset "1".'];
         // Non-scalar uses gettype()
         yield 'array offset shows type' => [['invalid'], 'Invalid offset "array".'];
+        yield 'null offset shows type' => [null, 'Invalid offset "NULL".'];
+        // Boolean false becomes an empty string when cast to string
+        yield 'false offset shows empty' => [false, 'Invalid offset "".'];
+        yield 'zero offset shows zero' => [0, 'Invalid offset "0".'];
     }
 }
