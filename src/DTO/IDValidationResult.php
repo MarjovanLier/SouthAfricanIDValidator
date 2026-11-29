@@ -52,7 +52,7 @@ final readonly class IDValidationResult implements ValidationResultInterface
         public ?RaceIndicatorInterface $raceIndicator,
     ) {
         // Derived, so it cannot disagree with the race indicator.
-        $this->isLegacy = $raceIndicator !== null && $raceIndicator->isLegacy();
+        $this->isLegacy = $raceIndicator?->isLegacy() === true;
     }
 
     /**
