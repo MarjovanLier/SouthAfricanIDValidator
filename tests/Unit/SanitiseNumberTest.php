@@ -4,51 +4,46 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
-use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use MarjovanLier\SouthAfricanIDValidator\Internal\IdentityNumber;
 use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
 
-#[CoversMethod(SouthAfricanIDValidator::class, 'sanitiseNumber')]
+use function bin2hex;
+use function sprintf;
+
+/**
+ * Tests that sanitising keeps the digits of an input and drops every other byte.
+ */
+#[CoversMethod(IdentityNumber::class, 'sanitise')]
 final class SanitiseNumberTest extends TestCase
 {
     /**
+     * Tests that hyphens and letters are removed and a clean number stays unchanged.
+     *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws \ReflectionException
      */
-    public function testSanitiseNumber(): void
+    #[Test]
+    public function sanitiseNumber(): void
     {
-        /**
-         * @var string $result
-         */
-        $result = $this->invokeMethod(new SouthAfricanIDValidator(), 'sanitiseNumber', ['123-456']);
-        self::assertEquals(
+        $this->assertSame(
             '123456',
-            $result,
+            IdentityNumber::sanitise('123-456'),
             "Must remove hyphens from '123-456' and return '123456'",
         );
-
-        /**
-         * @var string $result
-         */
-        $result = $this->invokeMethod(new SouthAfricanIDValidator(), 'sanitiseNumber', ['abc123']);
-        self::assertEquals(
+        $this->assertSame(
             '123',
-            $result,
+            IdentityNumber::sanitise('abc123'),
             "Must remove letters from 'abc123' and return only digits '123'",
         );
 
         // Test for already clean number (all digits)
-        /**
-         * @var string $result
-         */
-        $result = $this->invokeMethod(new SouthAfricanIDValidator(), 'sanitiseNumber', ['123456']);
-        self::assertEquals(
+        $this->assertSame(
             '123456',
-            $result,
+            IdentityNumber::sanitise('123456'),
             "Already clean number '123456' must remain unchanged",
         );
     }
@@ -58,8 +53,11 @@ final class SanitiseNumberTest extends TestCase
      *
      * Verifies that invisible characters like zero-width joiners, RTL/LTR marks,
      * and other Unicode formatting characters are properly removed.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testSanitiseInvisibleUnicodeCharacters(): void
+    #[Test]
+    public function sanitiseInvisibleUnicodeCharacters(): void
     {
         // Test with various invisible Unicode characters that can be copy-pasted
         $testCases = [
@@ -74,8 +72,12 @@ final class SanitiseNumberTest extends TestCase
         ];
 
         foreach ($testCases as $input => $expected) {
-            $result = $this->invokeMethod(new SouthAfricanIDValidator(), 'sanitiseNumber', [$input]);
-            self::assertSame($expected, $result, \sprintf('Failed to sanitise: %s', \json_encode($input, JSON_THROW_ON_ERROR)));
+            $this->assertSame(
+                $expected,
+                IdentityNumber::sanitise($input),
+                // Hex shows the invisible bytes that the raw input would hide in the failure message.
+                sprintf('Failed to sanitise input with bytes 0x%s', bin2hex($input)),
+            );
         }
     }
 
@@ -83,8 +85,11 @@ final class SanitiseNumberTest extends TestCase
      * Tests sanitisation with all non-digit input.
      *
      * Ensures that input containing only noise returns empty string, not null.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testSanitiseNumberAllNoise(): void
+    #[Test]
+    public function sanitiseNumberAllNoise(): void
     {
         $allNoiseInputs = [
             '!!!',
@@ -95,31 +100,11 @@ final class SanitiseNumberTest extends TestCase
         ];
 
         foreach ($allNoiseInputs as $allNoiseInput) {
-            $result = $this->invokeMethod(new SouthAfricanIDValidator(), 'sanitiseNumber', [$allNoiseInput]);
-            self::assertSame('', $result, \sprintf('All-noise input "%s" should return empty string', $allNoiseInput));
+            $this->assertSame(
+                '',
+                IdentityNumber::sanitise($allNoiseInput),
+                sprintf('All-noise input "%s" should return empty string', $allNoiseInput),
+            );
         }
-    }
-
-
-    /**
-     * Invokes a protected or private method of a class.
-     *
-     * @param object $object Instantiated object on which to invoke the method.
-     * @param string $methodName Method name to invoke.
-     * @param array<int, string> $parameters Array of parameters to pass to the method.
-     *
-     * @return mixed Method return value.
-     *
-     * @throws \ReflectionException
-     */
-    public function invokeMethod(object $object, string $methodName, array $parameters = []): mixed
-    {
-        $reflectionMethod = (new ReflectionClass($object::class))->getMethod($methodName);
-
-        /**
-         * @noinspection PhpExpressionResultUnusedInspection
-         */
-
-        return $reflectionMethod->invokeArgs($object, $parameters);
     }
 }

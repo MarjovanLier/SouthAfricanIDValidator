@@ -12,104 +12,81 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
+use MarjovanLier\SouthAfricanIDValidator\Internal\DateOfBirth;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
-use ReflectionException;
+
+use function sprintf;
 
 /**
  * Specific tests to kill date concatenation mutations.
- *
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator::isValidIDDate
  */
+#[CoversMethod(SouthAfricanIDValidator::class, 'isValidIDDate')]
+#[CoversMethod(DateOfBirth::class, 'isValid')]
 final class DateConcatenationMutationTest extends TestCase
 {
     /**
      * Tests that removing '18' prefix breaks validation.
      *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testRemovingEighteenPrefixBreaksValidation(): void
+    #[Test]
+    public function removingEighteenPrefixBreaksValidation(): void
     {
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidIDDate');
-
         // This date is valid when prefixed with century
         // But StringManipulation::isValidDate('850315', 'Ymd') would fail
         // because it expects 8 characters for 'Ymd' format
         $date = '850315';
-        /** @var bool $result */
-        $result = $reflectionMethod->invoke(null, $date);
-        self::assertTrue(
-            $result,
-            'Expected 850315 to be valid when prefixed with century',
-        );
+        $result = SouthAfricanIDValidator::isValidIDDate($date);
+        $this->assertTrue($result, 'Expected 850315 to be valid when prefixed with century');
     }
 
     /**
      * Tests that removing '19' prefix breaks validation.
      *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testRemovingNineteenPrefixBreaksValidation(): void
+    #[Test]
+    public function removingNineteenPrefixBreaksValidation(): void
     {
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidIDDate');
-
         // Similar test for 19xx century
         $date = '900315';
-        $result = $reflectionMethod->invoke(null, $date);
-        self::assertTrue(
-            $result,
-            'Expected 900315 to be valid when prefixed with century',
-        );
+        $result = SouthAfricanIDValidator::isValidIDDate($date);
+        $this->assertTrue($result, 'Expected 900315 to be valid when prefixed with century');
     }
 
     /**
      * Tests that concatenation is necessary for validation.
      *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testDateWithoutCenturyPrefixIsInvalid(): void
+    #[Test]
+    public function dateWithoutCenturyPrefixIsInvalid(): void
     {
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidIDDate');
-
         // Test that validates the mutation would break
         // If we pass a longer string, it should fail length check
         $invalidDate = '19850315'; // 8 chars - would fail length check
-        $result = $reflectionMethod->invoke(null, $invalidDate);
-        self::assertFalse(
-            $result,
-            'Expected 8-character date to fail validation',
-        );
+        $result = SouthAfricanIDValidator::isValidIDDate($invalidDate);
+        $this->assertFalse($result, 'Expected 8-character date to fail validation');
 
         // Test edge case with exactly 6 digits but represents full date
         // This proves we need the concatenation
         $sixDigitFullDate = '850315'; // Valid only with century prefix
-        /** @var bool $result */
-        $result = $reflectionMethod->invoke(null, $sixDigitFullDate);
-        self::assertTrue(
-            $result,
-            'Expected 6-digit date to be valid with century prefix',
-        );
+        $result = SouthAfricanIDValidator::isValidIDDate($sixDigitFullDate);
+        $this->assertTrue($result, 'Expected 6-digit date to be valid with century prefix');
     }
 
     /**
      * Tests date only valid in 18xx century.
      *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testDateOnlyValidInEighteenthCentury(): void
+    #[Test]
+    public function dateOnlyValidInEighteenthCentury(): void
     {
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidIDDate');
-
         // Find a date only valid in 1800s
         // 960229 is valid as 1896-02-29 (leap year)
         // Actually, let me check leap years:
@@ -124,24 +101,18 @@ final class DateConcatenationMutationTest extends TestCase
 
         // Test that the method accepts 6-char input
         $validSixChar = '850315';
-        $result = $reflectionMethod->invoke(null, $validSixChar);
-        self::assertTrue(
-            $result,
-            'Expected 6-character date string to be valid',
-        );
+        $result = SouthAfricanIDValidator::isValidIDDate($validSixChar);
+        $this->assertTrue($result, 'Expected 6-character date string to be valid');
     }
 
     /**
      * Tests specific leap year dates across centuries.
      *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testLeapYearDatesAcrossCenturies(): void
+    #[Test]
+    public function leapYearDatesAcrossCenturies(): void
     {
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidIDDate');
-
         // Test leap year dates
         $leapYearDates = [
             '000229', // 2000-02-29 (leap)
@@ -154,11 +125,8 @@ final class DateConcatenationMutationTest extends TestCase
         ];
 
         foreach ($leapYearDates as $leapYearDate) {
-            $result = $reflectionMethod->invoke(null, $leapYearDate);
-            self::assertTrue(
-                $result,
-                \sprintf('Expected leap year date %s to be valid', $leapYearDate),
-            );
+            $result = SouthAfricanIDValidator::isValidIDDate($leapYearDate);
+            $this->assertTrue($result, sprintf('Expected leap year date %s to be valid', $leapYearDate));
         }
 
         // Test non-leap year that would fail in all centuries
@@ -169,12 +137,8 @@ final class DateConcatenationMutationTest extends TestCase
         ];
 
         foreach ($nonLeapDates as $nonLeapDate) {
-            /** @var bool $result */
-            $result = $reflectionMethod->invoke(null, $nonLeapDate);
-            self::assertFalse(
-                $result,
-                \sprintf('Expected non-leap year date %s to be invalid', $nonLeapDate),
-            );
+            $result = SouthAfricanIDValidator::isValidIDDate($nonLeapDate);
+            $this->assertFalse($result, sprintf('Expected non-leap year date %s to be invalid', $nonLeapDate));
         }
     }
 }

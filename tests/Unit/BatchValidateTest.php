@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
+use PHPUnit\Framework\GeneratorNotSupportedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionMethod;
 
 /**
  * Unit tests for the batchValidate method in SouthAfricanIDValidator.
@@ -15,8 +18,13 @@ final class BatchValidateTest extends TestCase
 {
     /**
      * Tests batchValidate with all valid IDs.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateWithAllValidIds(): void
+    #[Test]
+    public function batchValidateWithAllValidIds(): void
     {
         $idNumbers = [
             '8001015009087', // Valid modern male citizen
@@ -26,44 +34,88 @@ final class BatchValidateTest extends TestCase
 
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
-        self::assertCount(3, $results, 'Should return 3 results');
-        self::assertArrayHasKey('8001015009087', $results, 'First ID should be in results');
-        self::assertArrayHasKey('8001015009095', $results, 'Second ID should be in results');
-        self::assertArrayHasKey('8001015009004', $results, 'Third ID should be in results');
-        self::assertSame(true, $results['8001015009087'] ?? null, 'First ID should be valid');
-        self::assertSame(true, $results['8001015009095'] ?? null, 'Second ID should be valid');
-        self::assertSame(true, $results['8001015009004'] ?? null, 'Third ID should be valid');
+        $this->assertCount(3, $results, 'Should return 3 results');
+        $this->assertArrayHasKey('8001015009087', $results, 'First ID should be in results');
+        $this->assertArrayHasKey('8001015009095', $results, 'Second ID should be in results');
+        $this->assertArrayHasKey('8001015009004', $results, 'Third ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009087' => true],
+            $results,
+            ['8001015009087'],
+            'First ID should be valid',
+        );
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009095' => true],
+            $results,
+            ['8001015009095'],
+            'Second ID should be valid',
+        );
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009004' => true],
+            $results,
+            ['8001015009004'],
+            'Third ID should be valid',
+        );
     }
 
     /**
      * Tests batchValidate with mixed valid and invalid IDs.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateWithMixedIds(): void
+    #[Test]
+    public function batchValidateWithMixedIds(): void
     {
         $idNumbers = [
             '8001015009087', // Valid
             '1234567890123', // Invalid checksum
-            '800101500908',  // Too short
+            '800101500908', // Too short
             '8001015009095', // Valid
         ];
 
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
-        self::assertCount(4, $results, 'Should return 4 results');
-        self::assertArrayHasKey('8001015009087', $results, 'First ID should be in results');
-        self::assertSame(true, $results['8001015009087'] ?? null, 'First ID should be valid');
-        self::assertArrayHasKey('1234567890123', $results, 'Second ID should be in results');
-        self::assertSame(false, $results['1234567890123'] ?? null, 'Second ID should be invalid');
-        self::assertArrayHasKey('800101500908', $results, 'Third ID should be in results');
-        self::assertSame(false, $results['800101500908'] ?? null, 'Third ID should be invalid');
-        self::assertArrayHasKey('8001015009095', $results, 'Fourth ID should be in results');
-        self::assertSame(true, $results['8001015009095'] ?? null, 'Fourth ID should be valid');
+        $this->assertCount(4, $results, 'Should return 4 results');
+        $this->assertArrayHasKey('8001015009087', $results, 'First ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009087' => true],
+            $results,
+            ['8001015009087'],
+            'First ID should be valid',
+        );
+        $this->assertArrayHasKey('1234567890123', $results, 'Second ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['1234567890123' => false],
+            $results,
+            ['1234567890123'],
+            'Second ID should be invalid',
+        );
+        $this->assertArrayHasKey('800101500908', $results, 'Third ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['800101500908' => false],
+            $results,
+            ['800101500908'],
+            'Third ID should be invalid',
+        );
+        $this->assertArrayHasKey('8001015009095', $results, 'Fourth ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009095' => true],
+            $results,
+            ['8001015009095'],
+            'Fourth ID should be valid',
+        );
     }
 
     /**
      * Tests batchValidate with IDs containing invalid citizenship.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
      */
-    public function testBatchValidateWithInvalidCitizenship(): void
+    #[Test]
+    public function batchValidateWithInvalidCitizenship(): void
     {
         $idNumbers = [
             '8001015009087', // Valid (citizenship 0)
@@ -72,26 +124,46 @@ final class BatchValidateTest extends TestCase
 
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
-        self::assertArrayHasKey('8001015009087', $results, 'Valid citizenship ID should be in results');
-        self::assertSame(true, $results['8001015009087'] ?? null, 'Valid citizenship ID should pass');
-        self::assertArrayHasKey('8001015009387', $results, 'Invalid citizenship ID should be in results');
-        self::assertNull($results['8001015009387'], 'Invalid citizenship should return null');
+        $this->assertArrayHasKey('8001015009087', $results, 'Valid citizenship ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009087' => true],
+            $results,
+            ['8001015009087'],
+            'Valid citizenship ID should pass',
+        );
+        $this->assertArrayHasKey('8001015009387', $results, 'Invalid citizenship ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009387' => null],
+            $results,
+            ['8001015009387'],
+            'Invalid citizenship should return null',
+        );
     }
 
     /**
      * Tests batchValidate with empty array.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateWithEmptyArray(): void
+    #[Test]
+    public function batchValidateWithEmptyArray(): void
     {
         $results = SouthAfricanIDValidator::batchValidate([]);
 
-        self::assertCount(0, $results, 'Should have no results');
+        $this->assertCount(0, $results, 'Should have no results');
     }
 
     /**
      * Tests batchValidate with duplicate IDs in input.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateWithDuplicateIds(): void
+    #[Test]
+    public function batchValidateWithDuplicateIds(): void
     {
         $idNumbers = [
             '8001015009087',
@@ -101,17 +173,32 @@ final class BatchValidateTest extends TestCase
 
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
-        self::assertCount(2, $results, 'Should have 2 unique results');
-        self::assertArrayHasKey('8001015009087', $results, 'Duplicate ID should be in results');
-        self::assertSame(true, $results['8001015009087'] ?? null, 'Duplicate ID should be validated once');
-        self::assertArrayHasKey('8001015009095', $results, 'Other ID should be in results');
-        self::assertSame(true, $results['8001015009095'] ?? null, 'Other ID should be validated');
+        $this->assertCount(2, $results, 'Should have 2 unique results');
+        $this->assertArrayHasKey('8001015009087', $results, 'Duplicate ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009087' => true],
+            $results,
+            ['8001015009087'],
+            'Duplicate ID should be validated once',
+        );
+        $this->assertArrayHasKey('8001015009095', $results, 'Other ID should be in results');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009095' => true],
+            $results,
+            ['8001015009095'],
+            'Other ID should be validated',
+        );
     }
 
     /**
      * Tests batchValidate with non-string values in array.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateWithNonStringValues(): void
+    #[Test]
+    public function batchValidateWithNonStringValues(): void
     {
         /** @var array<int|string, string> $validIds */
         $validIds = [
@@ -123,53 +210,67 @@ final class BatchValidateTest extends TestCase
         // Since batchValidate expects array<string>, we test with valid strings only
         $results = SouthAfricanIDValidator::batchValidate($validIds);
 
-        self::assertCount(2, $results, 'Should process both valid IDs');
-        self::assertArrayHasKey('8001015009087', $results, 'First ID should be processed');
-        self::assertArrayHasKey('8001015009095', $results, 'Second ID should be processed');
+        $this->assertCount(2, $results, 'Should process both valid IDs');
+        $this->assertArrayHasKey('8001015009087', $results, 'First ID should be processed');
+        $this->assertArrayHasKey('8001015009095', $results, 'Second ID should be processed');
     }
 
     /**
-     * Tests that batchValidate handles mixed types internally.
-     * This test uses reflection to test the internal behaviour without PHPStan issues.
+     * Tests that batchValidate skips non-string values in a mixed array.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateHandlesMixedTypesInternally(): void
+    #[Test]
+    public function batchValidateHandlesMixedTypesInternally(): void
     {
-        // Use reflection to bypass type checking and test the actual runtime behaviour
-        $reflectionMethod = new ReflectionMethod(SouthAfricanIDValidator::class, 'batchValidate');
-
         // Create an array with mixed types that would be filtered at runtime
         $mixedArray = [
-            '8001015009087',  // Valid string
-            123,              // Integer - will be skipped
-            '8001015009095',  // Valid string
+            '8001015009087', // Valid string
+            123, // Integer - will be skipped
+            '8001015009095', // Valid string
         ];
 
         // Invoke with mixed array to test the continue statement
-        /** @var array<string, bool|null> $results */
-        $results = $reflectionMethod->invoke(null, $mixedArray);
+        $results = SouthAfricanIDValidator::batchValidate($mixedArray);
 
         // Should only process string values
-        self::assertCount(2, $results, 'Should only process string values');
-        self::assertArrayHasKey('8001015009087', $results, 'First string should be processed');
-        self::assertArrayHasKey('8001015009095', $results, 'Second string should be processed');
+        $this->assertCount(2, $results, 'Should only process string values');
+        $this->assertArrayHasKey('8001015009087', $results, 'First string should be processed');
+        $this->assertArrayHasKey('8001015009095', $results, 'Second string should be processed');
     }
 
     /**
      * Tests batchValidate preserves original ID format in keys.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
      */
-    public function testBatchValidatePreservesOriginalFormat(): void
+    #[Test]
+    public function batchValidatePreservesOriginalFormat(): void
     {
         $idNumbers = [
             '80-01-01 5009-087', // Formatted version
-            '8001015009095',      // Unformatted
+            '8001015009095', // Unformatted
         ];
 
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
-        self::assertArrayHasKey('80-01-01 5009-087', $results, 'Should preserve formatted key');
-        self::assertArrayHasKey('8001015009095', $results, 'Should preserve unformatted key');
-        self::assertSame(true, $results['80-01-01 5009-087'] ?? null, 'Formatted ID should be valid');
-        self::assertSame(true, $results['8001015009095'] ?? null, 'Unformatted ID should be valid');
+        $this->assertArrayHasKey('80-01-01 5009-087', $results, 'Should preserve formatted key');
+        $this->assertArrayHasKey('8001015009095', $results, 'Should preserve unformatted key');
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['80-01-01 5009-087' => true],
+            $results,
+            ['80-01-01 5009-087'],
+            'Formatted ID should be valid',
+        );
+        $this->assertArrayIsIdenticalToArrayOnlyConsideringListOfKeys(
+            ['8001015009095' => true],
+            $results,
+            ['8001015009095'],
+            'Unformatted ID should be valid',
+        );
     }
 
     /**
@@ -177,8 +278,13 @@ final class BatchValidateTest extends TestCase
      *
      * Ensures batch operations handle the null return case correctly when all IDs
      * have invalid citizenship digits.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateAllNullReturns(): void
+    #[Test]
+    public function batchValidateAllNullReturns(): void
     {
         // Create IDs with invalid citizenship digit (3 is invalid)
         $idNumbers = [
@@ -190,10 +296,10 @@ final class BatchValidateTest extends TestCase
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
         // All should return null
-        self::assertCount(3, $results, 'Should have 3 results');
+        $this->assertCount(3, $results, 'Should have 3 results');
 
         foreach ($results as $key => $result) {
-            self::assertNull($result, \sprintf('ID %s with invalid citizenship should return null', (string) $key));
+            $this->assertNull($result, "ID {$key} with invalid citizenship should return null");
         }
     }
 
@@ -201,22 +307,27 @@ final class BatchValidateTest extends TestCase
      * Tests batchValidate with all invalid IDs.
      *
      * Ensures the boundary case where all IDs are invalid is handled correctly.
+     *
+     * @throws Exception
+     * @throws ExpectationFailedException
+     * @throws GeneratorNotSupportedException
      */
-    public function testBatchValidateAllInvalid(): void
+    #[Test]
+    public function batchValidateAllInvalid(): void
     {
         $idNumbers = [
             '1234567890123', // Wrong checksum
-            '800101500908',  // Wrong length
-            'NOTANID',       // Not numeric
+            '800101500908', // Wrong length
+            'NOTANID', // Not numeric
             '1111111111111', // Invalid checksum
         ];
 
         $results = SouthAfricanIDValidator::batchValidate($idNumbers);
 
-        self::assertCount(4, $results, 'Should have 4 results');
+        $this->assertCount(4, $results, 'Should have 4 results');
 
         foreach ($results as $key => $result) {
-            self::assertFalse($result, \sprintf('ID %s should return false', (string) $key));
+            $this->assertFalse($result, "ID {$key} should return false");
         }
     }
 }

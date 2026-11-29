@@ -4,16 +4,20 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
+use InvalidArgumentException;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
 /**
  * Integration tests for method interactions in SouthAfricanIDValidator.
- *
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator::convertLegacyToModern
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator::extractInfo
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator::luhnIDValidate
  */
+#[CoversMethod(SouthAfricanIDValidator::class, 'convertLegacyToModern')]
+#[CoversMethod(SouthAfricanIDValidator::class, 'extractInfo')]
+#[CoversMethod(SouthAfricanIDValidator::class, 'luhnIDValidate')]
 final class IntegrationTest extends TestCase
 {
     /**
@@ -21,43 +25,65 @@ final class IntegrationTest extends TestCase
      *
      * This integration test ensures that the conversion process preserves all ID data
      * and that extractInfo can correctly interpret the converted ID.
+     *
+     * @throws ExpectationFailedException
+     * @throws Exception
+     * @throws InvalidArgumentException
      */
-    public function testExtractInfoAfterConvertLegacyToModern(): void
+    #[Test]
+    public function extractInfoAfterConvertLegacyToModern(): void
     {
         $legacyId = '8001015009004'; // Legacy ID with race indicator 0
 
         $modernId = SouthAfricanIDValidator::convertLegacyToModern($legacyId);
 
-        self::assertIsString($modernId, 'Converted ID should be a string');
+        $this->assertIsString($modernId, 'Converted ID should be a string');
 
         $idValidationResult = SouthAfricanIDValidator::extractInfo($modernId);
 
         // Verify the converted ID is recognised as valid
-        self::assertTrue($idValidationResult['valid'], 'Converted ID should be valid');
+        $this->assertTrue($idValidationResult->offsetGet('valid'), 'Converted ID should be valid');
 
         // Verify it is now recognised as modern (not legacy)
-        self::assertFalse($idValidationResult['is_legacy'], 'Converted ID should be modern, not legacy');
+        $this->assertFalse($idValidationResult->offsetGet('is_legacy'), 'Converted ID should be modern, not legacy');
 
         // Verify the race indicator was changed to modern (unspecified or unknown)
-        self::assertContains($idValidationResult['race_indicator'], ['unspecified', 'unknown'], 'Race indicator should be modern (unspecified or unknown)');
+        $this->assertContains(
+            $idValidationResult->offsetGet('race_indicator'),
+            ['unspecified', 'unknown'],
+            'Race indicator should be modern (unspecified or unknown)',
+        );
 
         // Verify original data is preserved
-        self::assertSame(['year' => '80', 'month' => '01', 'day' => '01'], $idValidationResult['date_components'], 'Date should be preserved');
-        self::assertSame('male', $idValidationResult['gender'], 'Gender should be preserved');
-        self::assertSame('south_african_citizen', $idValidationResult['citizenship'], 'Citizenship should be preserved');
+        $this->assertSame(
+            ['year' => '80', 'month' => '01', 'day' => '01'],
+            $idValidationResult->offsetGet('date_components'),
+            'Date should be preserved',
+        );
+        $this->assertSame('male', $idValidationResult->offsetGet('gender'), 'Gender should be preserved');
+        $this->assertSame(
+            'south_african_citizen',
+            $idValidationResult->offsetGet('citizenship'),
+            'Citizenship should be preserved',
+        );
     }
 
     /**
      * Tests round-trip conversion validation.
      *
      * Ensures that a legacy ID converted to modern format passes full validation.
+     *
+     * @throws ExpectationFailedException
+     * @throws Exception
+     * @throws InvalidArgumentException
      */
-    public function testRoundTripConversionValidation(): void
+    #[Test]
+    public function roundTripConversionValidation(): void
     {
         $legacyId = '8001015009004'; // Valid legacy ID (used in other tests)
 
         // Verify legacy ID is valid
-        self::assertTrue(
+        $this->assertTrue(
             SouthAfricanIDValidator::luhnIDValidate($legacyId),
             'Legacy ID should be valid before conversion',
         );
@@ -65,10 +91,10 @@ final class IntegrationTest extends TestCase
         // Convert to modern
         $modernId = SouthAfricanIDValidator::convertLegacyToModern($legacyId);
 
-        self::assertIsString($modernId, 'Conversion should return string');
+        $this->assertIsString($modernId, 'Conversion should return string');
 
         // Verify modern ID is valid
-        self::assertTrue(
+        $this->assertTrue(
             SouthAfricanIDValidator::luhnIDValidate($modernId),
             'Converted modern ID should pass full validation',
         );
@@ -77,17 +103,33 @@ final class IntegrationTest extends TestCase
         $idValidationResult = SouthAfricanIDValidator::extractInfo($legacyId);
         $modernInfo = SouthAfricanIDValidator::extractInfo($modernId);
 
-        self::assertSame($idValidationResult['date_components'], $modernInfo['date_components'], 'Date must be preserved');
-        self::assertSame($idValidationResult['gender'], $modernInfo['gender'], 'Gender must be preserved');
-        self::assertSame($idValidationResult['citizenship'], $modernInfo['citizenship'], 'Citizenship must be preserved');
+        $this->assertSame(
+            $idValidationResult->offsetGet('date_components'),
+            $modernInfo->offsetGet('date_components'),
+            'Date must be preserved',
+        );
+        $this->assertSame(
+            $idValidationResult->offsetGet('gender'),
+            $modernInfo->offsetGet('gender'),
+            'Gender must be preserved',
+        );
+        $this->assertSame(
+            $idValidationResult->offsetGet('citizenship'),
+            $modernInfo->offsetGet('citizenship'),
+            'Citizenship must be preserved',
+        );
     }
 
     /**
      * Tests extractInfo with invalid citizenship (null return from luhnIDValidate).
      *
      * Ensures extractInfo handles the null return correctly when citizenship is invalid.
+     *
+     * @throws ExpectationFailedException
+     * @throws InvalidArgumentException
      */
-    public function testExtractInfoWithInvalidCitizenship(): void
+    #[Test]
+    public function extractInfoWithInvalidCitizenship(): void
     {
         // Create an ID with invalid citizenship digit (3 is invalid, only 0, 1, 2 are valid)
         // 8001015009387 - if we replace citizenship 0 with 3, we need to recalculate checksum
@@ -95,20 +137,33 @@ final class IntegrationTest extends TestCase
 
         $idValidationResult = SouthAfricanIDValidator::extractInfo($invalidId);
 
-        self::assertFalse($idValidationResult['valid'], 'ID with invalid citizenship should have valid=false');
-        self::assertNull($idValidationResult['date_components'], 'Date components should be null for invalid ID');
-        self::assertNull($idValidationResult['gender'], 'Gender should be null for invalid ID');
-        self::assertNull($idValidationResult['citizenship'], 'Citizenship should be null for invalid ID');
-        self::assertFalse($idValidationResult['is_legacy'], 'Legacy flag should be false for invalid ID');
-        self::assertNull($idValidationResult['race_indicator'], 'Race indicator should be null for invalid ID');
+        $this->assertFalse(
+            $idValidationResult->offsetGet('valid'),
+            'ID with invalid citizenship should have valid=false',
+        );
+        $this->assertNull(
+            $idValidationResult->offsetGet('date_components'),
+            'Date components should be null for invalid ID',
+        );
+        $this->assertNull($idValidationResult->offsetGet('gender'), 'Gender should be null for invalid ID');
+        $this->assertNull($idValidationResult->offsetGet('citizenship'), 'Citizenship should be null for invalid ID');
+        $this->assertFalse($idValidationResult->offsetGet('is_legacy'), 'Legacy flag should be false for invalid ID');
+        $this->assertNull(
+            $idValidationResult->offsetGet('race_indicator'),
+            'Race indicator should be null for invalid ID',
+        );
     }
 
     /**
      * Tests extractInfo with invalid date but valid checksum.
      *
      * Ensures the validator correctly rejects IDs with impossible dates even if checksum is valid.
+     *
+     * @throws ExpectationFailedException
+     * @throws InvalidArgumentException
      */
-    public function testExtractInfoWithInvalidDateButValidChecksum(): void
+    #[Test]
+    public function extractInfoWithInvalidDateValidChecksum(): void
     {
         // We need an ID with invalid date (month 13) but otherwise valid structure
         // This would need a calculated checksum
@@ -116,7 +171,10 @@ final class IntegrationTest extends TestCase
 
         $idValidationResult = SouthAfricanIDValidator::extractInfo($idWithInvalidDate);
 
-        self::assertFalse($idValidationResult['valid'], 'ID with invalid date should have valid=false');
-        self::assertNull($idValidationResult['date_components'], 'Date components should be null when date is invalid');
+        $this->assertFalse($idValidationResult->offsetGet('valid'), 'ID with invalid date should have valid=false');
+        $this->assertNull(
+            $idValidationResult->offsetGet('date_components'),
+            'Date components should be null when date is invalid',
+        );
     }
 }

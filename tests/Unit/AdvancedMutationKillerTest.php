@@ -4,30 +4,39 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
+use MarjovanLier\SouthAfricanIDValidator\Internal\DateOfBirth;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionMethod;
+
+use function sprintf;
+use function strlen;
 
 /**
  * Advanced tests specifically designed to kill the 3 escaping ReturnRemoval mutations.
  * Uses sophisticated testing techniques to detect when early returns are bypassed.
- *
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator::isValidIDDate
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator::sanitiseNumber
+ * The sanitiser fast-path test lives in AdvancedMutationKillerSanitiseTest.
  */
+#[CoversMethod(SouthAfricanIDValidator::class, 'isValidIDDate')]
+#[CoversMethod(DateOfBirth::class, 'isValid')]
 final class AdvancedMutationKillerTest extends TestCase
 {
     /**
      * CRITICAL TEST: Detects Line 138 mutation by using specific inputs that would
      * cause different behaviour if length validation is bypassed.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testLine138MutationDetectionViaLengthBypass(): void
+    #[Test]
+    public function line138MutationDetectionViaLengthBypass(): void
     {
         // Strategy: Test inputs that would cause errors or unexpected behaviour
-        // if passed to the private methods without length validation
+        // if passed to the century date checks without length validation
 
         // These short inputs would cause substr() issues or unexpected results
-        // if length validation is bypassed and they reach private methods
+        // if length validation is bypassed and they reach the century date checks
         $problematicLengths = [
             '', // Empty string -> StringManipulation::isValidDate('18', 'Ymd') would fail
             '1', // 1 char -> StringManipulation::isValidDate('181', 'Ymd') would fail
@@ -38,21 +47,21 @@ final class AdvancedMutationKillerTest extends TestCase
         ];
 
         foreach ($problematicLengths as $problematicLength) {
-            self::assertFalse(
+            $this->assertFalse(
                 SouthAfricanIDValidator::isValidIDDate($problematicLength),
-                \sprintf(
+                sprintf(
                     "Input '%s' (length %d) MUST fail due to length validation at line 138. "
-                    . "If this passes, the early return was bypassed by mutation!",
+                    . 'If this passes, the early return was bypassed by mutation!',
                     $problematicLength,
-                    \strlen($problematicLength),
+                    strlen($problematicLength),
                 ),
             );
         }
 
         // Critical edge case: 4-character input that could become valid date if prefixed
         // This is the most dangerous case - '1234' -> '181234' might be valid
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('1234'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '1234'),
             'MUTATION DETECTOR: If this passes, Line 138 mutation escaped! '
             . 'Input "1234" should fail length check, not become valid date "181234"',
         );
@@ -61,8 +70,11 @@ final class AdvancedMutationKillerTest extends TestCase
     /**
      * CRITICAL TEST: Detects Line 143 mutation using dates that would behave
      * differently if forced through 2000s validation instead of early return.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testLine143MutationDetectionViaPathDivergence(): void
+    #[Test]
+    public function line143MutationViaPathDivergence(): void
     {
         // Strategy: Use dates that have different validation results between
         // 1800s/1900s path vs 2000s path
@@ -77,10 +89,10 @@ final class AdvancedMutationKillerTest extends TestCase
         ];
 
         foreach ($historicalLeapDates as $historicalLeapDate) {
-            self::assertTrue(
+            $this->assertTrue(
                 SouthAfricanIDValidator::isValidIDDate($historicalLeapDate),
-                \sprintf('MUTATION DETECTOR: Date %s should be valid via 1800s early return. ', $historicalLeapDate)
-                . "If this fails, Line 143 mutation may have caused fall-through to 2000s validation!",
+                "MUTATION DETECTOR: Date {$historicalLeapDate} should be valid via 1800s early return. "
+                . 'If this fails, Line 143 mutation may have caused fall-through to 2000s validation!',
             );
         }
 
@@ -92,128 +104,49 @@ final class AdvancedMutationKillerTest extends TestCase
 
         foreach ($centuryBoundaryDates as $centuryBoundaryDate) {
             $result = SouthAfricanIDValidator::isValidIDDate($centuryBoundaryDate);
-            self::assertTrue(
+            $this->assertTrue(
                 $result,
-                \sprintf('MUTATION DETECTOR: Date %s must be valid via 1800s path early return. ', $centuryBoundaryDate)
-                . "Failure suggests Line 143 mutation escaped and date fell through to 2000s validation.",
+                "MUTATION DETECTOR: Date {$centuryBoundaryDate} must be valid via 1800s path early return. "
+                . 'Failure suggests Line 143 mutation escaped and date fell through to 2000s validation.',
             );
         }
 
         // Edge case test: verify that our test assumptions are correct
         // These dates should definitely trigger the 1800s path
-        $definite1800sDates = ['850101', '920229', '970630', '991225'];
-        foreach ($definite1800sDates as $definite1800Date) {
-            self::assertTrue(
-                SouthAfricanIDValidator::isValidIDDate($definite1800Date),
-                \sprintf('Date %s must be valid - tests 1800s path functionality', $definite1800Date),
-            );
-        }
-    }
-
-    /**
-     * CRITICAL TEST: Detects Line 168 mutation through performance and behaviour analysis.
-     */
-    public function testLine168MutationDetectionViaOptimizationBypass(): void
-    {
-        // Use reflection to access private method
-        $reflectionMethod = new ReflectionMethod(SouthAfricanIDValidator::class, 'sanitiseNumber');
-
-        // Strategy 1: Performance-based detection
-        // If optimization is bypassed, regex operations on large strings are slower
-        $performanceTestCases = [
-            \str_repeat('1234567890', 1000), // 10,000 characters
-            \str_repeat('9876543210', 2000), // 20,000 characters
-        ];
-
-        foreach ($performanceTestCases as $performanceTestCase) {
-            $startTime = \microtime(true);
-            $result = $reflectionMethod->invoke(null, $performanceTestCase);
-            $endTime = \microtime(true);
-            $executionTime = $endTime - $startTime;
-
-            // The optimised path should be very fast
-            self::assertLessThan(
-                0.05, // 50ms threshold
-                $executionTime,
-                "MUTATION DETECTOR: Performance degraded for large digit string! "
-                . \sprintf('Execution time: %ss. Line 168 optimization may have been bypassed by mutation.', $executionTime),
-            );
-
-            self::assertSame(
-                $performanceTestCase,
-                $result,
-                "Large digit string must be returned unchanged",
-            );
-        }
-
-        // Strategy 2: Behavioural consistency check
-        // Both paths should produce identical results, but test extensively
-        $consistencyTestCases = [
-            '0',
-            '123456789',
-            '0000000000000',
-            '1234567890123', // SA ID length
-            '999999999999999999999999999999', // Very large number
-        ];
-
-        foreach ($consistencyTestCases as $consistencyTestCase) {
-            /** @var string $result */
-            $result = $reflectionMethod->invoke(null, $consistencyTestCase);
-
-            self::assertSame(
-                $consistencyTestCase,
-                $result,
-                \sprintf("MUTATION DETECTOR: Digit string '%s' should be returned unchanged. ", $consistencyTestCase)
-                . "If modified, Line 168 optimization was bypassed!",
-            );
-
-            // Verify it would trigger the optimization path
-            self::assertTrue(
-                \ctype_digit($consistencyTestCase),
-                "Test case must be all digits to test optimization",
-            );
-        }
-
-        // Strategy 3: Edge case validation
-        // Test boundary conditions where optimization matters most
-        $edgeCases = [
-            ['input' => '', 'description' => 'empty string (should NOT use optimization)'],
-            ['input' => '0', 'description' => 'single zero (should use optimization)'],
-        ];
-
-        foreach ($edgeCases as $edgeCase) {
-            /** @var string $result */
-            $result = $reflectionMethod->invoke(null, $edgeCase['input']);
-            self::assertSame(
-                $edgeCase['input'],
-                $result,
-                \sprintf('Edge case: %s - result must be unchanged', $edgeCase['description']),
+        $eighteenHundredDates = ['850101', '920229', '970630', '991225'];
+        foreach ($eighteenHundredDates as $eighteenHundredDate) {
+            $this->assertTrue(
+                SouthAfricanIDValidator::isValidIDDate($eighteenHundredDate),
+                sprintf('Date %s must be valid - tests 1800s path functionality', $eighteenHundredDate),
             );
         }
     }
 
     /**
      * Integration test that combines all three mutation detection strategies.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testIntegratedMutationDetection(): void
+    #[Test]
+    public function integratedMutationDetection(): void
     {
         // Test the complete flow to ensure all early returns work together
 
         // Line 138 test: length validation
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('12345'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '12345'),
             'Integration: Length validation must work (Line 138)',
         );
 
         // Line 143 test: 1800s early return
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate('880101'),
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '880101'),
             'Integration: 1800s early return must work (Line 143)',
         );
 
         // Line 168 test: sanitiser optimisation (indirect through full ID validation)
-        self::assertNotNull(
-            SouthAfricanIDValidator::luhnIDValidate('8701105800085'),
+        $this->assertNotNull(
+            SouthAfricanIDValidator::luhnIDValidate(number: '8701105800085'),
             'Integration: Sanitizer optimization should work in full validation context (Line 168)',
         );
 
@@ -221,7 +154,7 @@ final class AdvancedMutationKillerTest extends TestCase
         $testId = '8701105800085';
         $result = SouthAfricanIDValidator::luhnIDValidate($testId);
 
-        self::assertTrue(
+        $this->assertTrue(
             $result === true || $result === false,
             'Integration test: Full ID validation should complete successfully with all optimizations',
         );

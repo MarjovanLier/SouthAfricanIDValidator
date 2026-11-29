@@ -1,30 +1,62 @@
 includes:
     - vendor/phpstan/phpstan/conf/bleedingEdge.neon
 
+# phpstan-strict-rules, phpstan-deprecation-rules and phpstan-phpunit load through phpstan/extension-installer.
 parameters:
     level: max
-    phpVersion: 80300
-    treatPhpDocTypesAsCertain: false
+    phpVersion:
+        min: 80400
+        max: 80699
     tipsOfTheDay: false
-    reportWrongPhpDocTypeInVarTag: true
-    
-    # Additional strictness settings
+
+    paths:
+        - src
+        - tests
+        - rector.php
+        - .phan/config.php
+
+    # Checks that level max leaves off.
+    treatPhpDocTypesAsCertain: false
     checkUninitializedProperties: true
     checkBenevolentUnionTypes: true
     checkExplicitMixedMissingReturn: true
+    checkImplicitMixed: true
     checkDynamicProperties: true
     checkFunctionNameCase: true
     checkInternalClassCaseSensitivity: true
-    reportPossiblyNonexistentGeneralArrayOffset: true
-    reportPossiblyNonexistentConstantArrayOffset: true
+    checkMissingCallableSignature: true
+    checkMissingOverrideMethodAttribute: true
+    checkStrictPrintfPlaceholderTypes: true
+    checkTooWideParameterOutInProtectedAndPublicMethods: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    checkTooWideThrowTypesInProtectedAndPublicMethods: true
+    rememberPossiblyImpureFunctionValues: false
     reportAlwaysTrueInLastCondition: true
+    reportAnyTypeWideningInVarTag: true
+    reportIgnoresWithoutComments: true
+    reportMagicMethods: true
+    reportMagicProperties: true
     reportMaybesInMethodSignatures: true
     reportMaybesInPropertyPhpDocTypes: true
+    reportNonIntStringArrayKey: true
+    reportPossiblyNonexistentConstantArrayOffset: true
+    reportPossiblyNonexistentGeneralArrayOffset: true
     reportStaticMethodSignatures: true
-    polluteScopeWithLoopInitialAssignments: false
+    reportUnmatchedIgnoredErrors: true
+    reportWrongPhpDocTypeInVarTag: true
     polluteScopeWithAlwaysIterableForeach: false
     polluteScopeWithBlock: false
-    
-    paths:
-        - src
-    ignoreErrors:
+    polluteScopeWithLoopInitialAssignments: false
+
+    # Every exception is checked, so each one must be caught or declared with @throws.
+    exceptions:
+        implicitThrows: false
+        uncheckedExceptionClasses!: []
+        check:
+            missingCheckedExceptionInThrows: true
+            tooWideThrowType: true
+            tooWideImplicitThrowType: true
+            # Off: PHPStan's bundled ArrayAccess stub declares no @throws and cannot be redeclared
+            # (interface.duplicate is non-ignorable), so the immutable ArrayAccess DTOs could never pass.
+            # mago's check-throw-type-covariance runs the same check against a stub that allows Throwable.
+            throwTypeCovariance: false

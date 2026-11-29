@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit\Enum;
 
 use MarjovanLier\SouthAfricanIDValidator\Enum\Gender;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -14,52 +16,64 @@ final class GenderTest extends TestCase
 {
     /**
      * Tests that the enum has the correct values.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testEnumValues(): void
+    #[Test]
+    public function enumValues(): void
     {
-        self::assertSame('female', Gender::Female->value);
-        self::assertSame('male', Gender::Male->value);
+        $this->assertSame('female', Gender::Female->value);
+        $this->assertSame('male', Gender::Male->value);
     }
 
     /**
      * Tests fromSequenceNumber with female range (0-4999).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromSequenceNumberFemale(): void
+    #[Test]
+    public function fromSequenceNumberFemale(): void
     {
         // Boundary: minimum female value
-        self::assertSame(Gender::Female, Gender::fromSequenceNumber(0));
+        $this->assertSame(Gender::Female, Gender::fromSequenceNumber(sequenceNumber: 0));
 
         // Middle of female range
-        self::assertSame(Gender::Female, Gender::fromSequenceNumber(2500));
+        $this->assertSame(Gender::Female, Gender::fromSequenceNumber(sequenceNumber: 2500));
 
         // Boundary: maximum female value
-        self::assertSame(Gender::Female, Gender::fromSequenceNumber(4999));
+        $this->assertSame(Gender::Female, Gender::fromSequenceNumber(sequenceNumber: 4999));
     }
 
     /**
      * Tests fromSequenceNumber with male range (5000-9999).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromSequenceNumberMale(): void
+    #[Test]
+    public function fromSequenceNumberMale(): void
     {
         // Boundary: minimum male value
-        self::assertSame(Gender::Male, Gender::fromSequenceNumber(5000));
+        $this->assertSame(Gender::Male, Gender::fromSequenceNumber(sequenceNumber: 5000));
 
         // Middle of male range
-        self::assertSame(Gender::Male, Gender::fromSequenceNumber(7500));
+        $this->assertSame(Gender::Male, Gender::fromSequenceNumber(sequenceNumber: 7500));
 
         // Boundary: maximum male value
-        self::assertSame(Gender::Male, Gender::fromSequenceNumber(9999));
+        $this->assertSame(Gender::Male, Gender::fromSequenceNumber(sequenceNumber: 9999));
     }
 
     /**
      * Tests the boundary between female and male.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromSequenceNumberBoundary(): void
+    #[Test]
+    public function fromSequenceNumberBoundary(): void
     {
         // Just below the boundary (female)
-        self::assertSame(Gender::Female, Gender::fromSequenceNumber(4999));
+        $this->assertSame(Gender::Female, Gender::fromSequenceNumber(sequenceNumber: 4999));
 
         // At the boundary (male)
-        self::assertSame(Gender::Male, Gender::fromSequenceNumber(5000));
+        $this->assertSame(Gender::Male, Gender::fromSequenceNumber(sequenceNumber: 5000));
     }
 }

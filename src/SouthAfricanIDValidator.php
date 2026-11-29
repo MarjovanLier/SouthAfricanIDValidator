@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator;
 
-use MarjovanLier\SouthAfricanIDValidator\DTO\DateComponents;
 use MarjovanLier\SouthAfricanIDValidator\DTO\IDValidationResult;
-use MarjovanLier\SouthAfricanIDValidator\Enum\Citizenship;
-use MarjovanLier\SouthAfricanIDValidator\Enum\Gender;
 use MarjovanLier\SouthAfricanIDValidator\Enum\RaceIndicator;
-use MarjovanLier\StringManipulation\StringManipulation;
+use MarjovanLier\SouthAfricanIDValidator\Internal\DateOfBirth;
+use MarjovanLier\SouthAfricanIDValidator\Internal\IdentityNumber;
+use MarjovanLier\SouthAfricanIDValidator\Internal\Luhn;
+
+use function in_array;
+use function is_string;
+use function substr;
 
 /**
  * This class validates South African ID numbers.
@@ -35,20 +38,11 @@ use MarjovanLier\StringManipulation\StringManipulation;
  * - Passing the Luhn algorithm check.
  *
  * For further information, visit: https://en.wikipedia.org/wiki/South_African_identity_card
+ *
+ * @api
  */
-final class SouthAfricanIDValidator
+final readonly class SouthAfricanIDValidator
 {
-    /**
-     * Holds the regular expression pattern for removing non-digit characters.
-     *
-     * This is utilised in the `sanitiseNumber` method to identify and remove non-digit characters
-     * from the input string. The pattern `#\D#` matches any character that is not a digit.
-     *
-     * @see self::sanitiseNumber
-     */
-    private const string NON_DIGIT_REGEX = '#\D#';
-
-
     /**
      * Validates a South African ID number based on its structural and contextual criteria.
      *
@@ -108,29 +102,14 @@ final class SouthAfricanIDValidator
      */
     public static function luhnIDValidate(string $number): ?bool
     {
-        // Remove all non-numeric characters from the input
-        $number = self::sanitiseNumber($number);
+        $identityNumber = IdentityNumber::fromInput($number);
 
-        // If the sanitised number is not exactly 13 characters long, return false
-        if (\strlen($number) !== 13) {
+        if ($identityNumber === null) {
             return false;
         }
 
-        // If the eleventh character does not comply with citizenship rules, return null
-        if (!self::isValidCitizenshipDigit($number)) {
-            return null;
-        }
-
-        // If the date part is not valid, return false
-        if (!self::isValidDateInID($number)) {
-            return false;
-        }
-
-        // Check the entire number against the Luhn algorithm and return the result
-        // Note: Race indicator validation is not needed since we already know it is a digit
-        return self::isValidLuhnChecksum($number);
+        return $identityNumber->validate();
     }
-
 
     /**
      * Validates the date part of a South African ID number.
@@ -156,141 +135,8 @@ final class SouthAfricanIDValidator
      */
     public static function isValidIDDate(string $date): bool
     {
-        // If the date string is not 6 characters long, return false
-        if (\strlen($date) !== 6) {
-            return false;
-        }
-
-        // Date string must contain only digits
-        if (!\ctype_digit($date)) {
-            return false;
-        }
-
-        // Test three possible centuries
-        // The ID system includes people born in the 1800s, 1900s, and 2000s
-        $centuries = ['18', '19', '20'];
-        foreach ($centuries as $century) {
-            if (StringManipulation::isValidDate($century . $date, 'Ymd')) {
-                return true;
-            }
-        }
-
-        return false;
+        return DateOfBirth::isValid($date);
     }
-
-
-    /**
-     * Removes all non-numeric characters from a given number.
-     *
-     * This ensures the input string contains only digits, stripping out any letters, punctuation, or whitespace.
-     * If there are no digits in the input, an empty string is returned.
-     *
-     * It uses a regular expression to find non-digit characters and replaces them with an empty string.
-     * If `preg_replace` fails, null is coalesced to an empty string.
-     *
-     * @param string $number The input string to clean.
-     *
-     * @return string A cleaned version of the input, containing only digits.
-     */
-    private static function sanitiseNumber(string $number): string
-    {
-        // If the input is already all digits, return it as is
-        if (\ctype_digit($number)) {
-            return $number;
-        }
-
-        // Replace all non-digit characters with an empty string
-        return \preg_replace(self::NON_DIGIT_REGEX, '', $number) ?? '';
-    }
-
-
-    /**
-     * Validates the citizenship digit (11th character) of a South African ID number.
-     *
-     * The eleventh character signifies citizenship status, with valid values being '0', '1', or '2'.
-     * The possible values are:
-     *  - '0': South African citizen
-     *  - '1': Permanent resident
-     *  - '2': Refugee
-     *
-     * This verifies whether the citizenship digit is one of these valid values.
-     * Note: This method assumes the input has already been validated to be 13 digits.
-     *
-     * @param string $number The South African ID number to check (must be 13 digits).
-     *
-     * @return bool True if the citizenship digit is valid, false otherwise.
-     */
-    private static function isValidCitizenshipDigit(string $number): bool
-    {
-        // Extract the eleventh character and check if it is a valid citizenship status
-        $eleventhCharacter = $number[10];
-
-        // Return the result of the check
-        return \in_array($eleventhCharacter, ['0', '1', '2'], true);
-    }
-
-
-    /**
-     * Validates the date component within a South African ID number.
-     *
-     * Extracts the first six characters (YYMMDD) and validates it as a date.
-     *
-     * @param string $number The South African ID number to check.
-     *
-     * @return bool True if the date component is valid, false otherwise.
-     * @see    self::isValidIDDate
-     */
-    private static function isValidDateInID(string $number): bool
-    {
-        // Extract the date part and validate it
-        return self::isValidIDDate(\substr($number, 0, 6));
-    }
-
-
-    /**
-     * Validates a number according to the Luhn algorithm.
-     *
-     * This method applies the Luhn algorithm to check for the validity of identification numbers, especially credit
-     * cards.
-     * The algorithm doubles every second digit from the right, subtracts 9 from numbers that are greater than or equal
-     * to 10, and checks if the total modulo 10 is zero.
-     *
-     * @param string $number The number to validate.
-     *
-     * @return bool True if the number is valid, according to the Luhn algorithm, false otherwise.
-     * @see    https://en.wikipedia.org/wiki/Luhn_algorithm
-     */
-    private static function isValidLuhnChecksum(string $number): bool
-    {
-        // Check for non-numeric characters
-        if (!\ctype_digit($number)) {
-            return false;
-        }
-
-        $total = 0;
-        // Start with no doubling for the rightmost digit
-        $double = false;
-
-        // Iterate over the number from rightmost to leftmost
-        for ($i = (\strlen($number) - 1); $i >= 0; $i--) {
-            $digit = (int) $number[$i];
-
-            if ($double) {
-                $digit *= 2;
-
-                if ($digit >= 10) {
-                    $digit -= 9;
-                }
-            }
-
-            $total += $digit;
-            // Toggle the double flag for the next iteration
-            $double = !$double;
-        }
-
-        return ($total % 10) === 0;
-    }
-
 
     /**
      * Converts a legacy South African ID to modern format.
@@ -325,51 +171,21 @@ final class SouthAfricanIDValidator
      */
     public static function convertLegacyToModern(string $legacyId, int $modernIndicator = 8): ?string
     {
-        // Validate modern indicator parameter
-        if (!\in_array($modernIndicator, [8, 9], true)) {
-            return null;
-        }
-
-        // Validate the input ID
         $validationResult = self::luhnIDValidate($legacyId);
-        if ($validationResult !== true) {
+
+        if ($validationResult !== true || !in_array($modernIndicator, [8, 9], strict: true)) {
             return null;
         }
 
-        // Check if it is a legacy ID (race indicator 0-7)
-        $raceDigit = $legacyId[11];
-        if (!\in_array($raceDigit, ['0', '1', '2', '3', '4', '5', '6', '7'], true)) {
-            // Already modern format (8 or 9)
+        // The digit positions read the raw input, as this method always has.
+        if (RaceIndicator::fromDigit($legacyId[11])?->isLegacy() !== true) {
             return $legacyId;
         }
 
-        // Replace race indicator with the specified modern indicator
-        $modernId = \substr($legacyId, 0, 11) . (string) $modernIndicator;
+        $modernId = substr($legacyId, offset: 0, length: 11) . $modernIndicator;
 
-        // Recalculate checksum using optimised Luhn algorithm
-        $sum = 0;
-        $double = true; // Start with doubling for the 12th digit (position 11) from right
-
-        // Process digits in reverse, doubling every second digit
-        for ($i = 11; $i >= 0; $i--) {
-            $digit = (int) $modernId[$i];
-
-            if ($double) {
-                $digit <<= 1; // Bit shift is faster than multiplication
-                if ($digit > 9) {
-                    $digit -= 9;
-                }
-            }
-
-            $sum += $digit;
-            $double = !$double; // Toggle doubling for next digit
-        }
-
-        $checksum = (10 - ($sum % 10)) % 10;
-
-        return $modernId . (string) $checksum;
+        return $modernId . Luhn::checkDigit($modernId);
     }
-
 
     /**
      * Extracts comprehensive information from a South African ID number.
@@ -385,53 +201,26 @@ final class SouthAfricanIDValidator
      */
     public static function extractInfo(string $idNumber): IDValidationResult
     {
-        $sanitised = self::sanitiseNumber($idNumber);
-        $isValid = self::luhnIDValidate($sanitised) !== false && self::luhnIDValidate($sanitised) !== null;
+        $identityNumber = IdentityNumber::fromInput($idNumber);
 
-        if (!$isValid || \strlen($sanitised) !== 13) {
+        if ($identityNumber === null) {
             return IDValidationResult::invalid();
         }
 
-        $dateArray = self::extractDateComponents($sanitised);
+        $validationResult = $identityNumber->validate();
+
+        if ($validationResult !== true) {
+            return IDValidationResult::invalid();
+        }
 
         return new IDValidationResult(
             valid: true,
-            dateComponents: $dateArray !== null ? DateComponents::fromArray($dateArray) : null,
-            gender: self::extractGenderEnum($sanitised),
-            citizenship: self::extractCitizenshipEnum($sanitised),
-            isLegacy: self::isLegacyID($sanitised),
-            raceIndicator: RaceIndicator::fromDigit($sanitised[11]),
+            dateComponents: $identityNumber->dateComponents(),
+            gender: $identityNumber->gender(),
+            citizenship: $identityNumber->citizenship(),
+            raceIndicator: $identityNumber->raceIndicator(),
         );
     }
-
-
-    /**
-     * Extracts gender as an enum from a South African ID number.
-     *
-     * @param string $idNumber The South African ID number (must be exactly 13 digits, already sanitised).
-     *
-     * @return Gender The gender enum.
-     */
-    private static function extractGenderEnum(string $idNumber): Gender
-    {
-        $sequenceNumber = (int) \substr($idNumber, 6, 4);
-
-        return Gender::fromSequenceNumber($sequenceNumber);
-    }
-
-
-    /**
-     * Extracts citizenship as an enum from a South African ID number.
-     *
-     * @param string $idNumber The South African ID number (must be exactly 13 digits, already sanitised).
-     *
-     * @return Citizenship|null The citizenship enum, or null if invalid digit.
-     */
-    private static function extractCitizenshipEnum(string $idNumber): ?Citizenship
-    {
-        return Citizenship::fromDigit($idNumber[10]);
-    }
-
 
     /**
      * Extracts date components from a South African ID number.
@@ -445,28 +234,8 @@ final class SouthAfricanIDValidator
      */
     public static function extractDateComponents(string $idNumber): ?array
     {
-        $sanitised = self::sanitiseNumber($idNumber);
-
-        if (\strlen($sanitised) !== 13) {
-            return null;
-        }
-
-        $year = \substr($sanitised, 0, 2);
-        $month = \substr($sanitised, 2, 2);
-        $day = \substr($sanitised, 4, 2);
-
-        // Validate the date components
-        if (!self::isValidIDDate($year . $month . $day)) {
-            return null;
-        }
-
-        return [
-            'year' => $year,
-            'month' => $month,
-            'day' => $day,
-        ];
+        return IdentityNumber::fromInput($idNumber)?->dateComponents()?->toArray();
     }
-
 
     /**
      * Extracts gender from a South African ID number.
@@ -478,24 +247,19 @@ final class SouthAfricanIDValidator
      * @param string $idNumber The South African ID number (must be 13 digits).
      *
      * @return null|string 'female', 'male', or null if invalid.
+     *
+     * @psalm-pure
      */
     public static function extractGender(string $idNumber): ?string
     {
-        $sanitised = self::sanitiseNumber($idNumber);
+        $identityNumber = IdentityNumber::fromInput($idNumber);
 
-        if (\strlen($sanitised) !== 13) {
+        if ($identityNumber === null) {
             return null;
         }
 
-        $sequenceNumber = (int) \substr($sanitised, 6, 4);
-
-        if ($sequenceNumber < 5000) {
-            return 'female';
-        }
-
-        return 'male';
+        return $identityNumber->gender()->value;
     }
-
 
     /**
      * Extracts citizenship status from a South African ID number.
@@ -508,25 +272,13 @@ final class SouthAfricanIDValidator
      * @param string $idNumber The South African ID number (must be 13 digits).
      *
      * @return null|string Citizenship status or null if invalid.
+     *
+     * @psalm-pure
      */
     public static function extractCitizenship(string $idNumber): ?string
     {
-        $sanitised = self::sanitiseNumber($idNumber);
-
-        if (\strlen($sanitised) !== 13) {
-            return null;
-        }
-
-        $citizenshipDigit = $sanitised[10];
-
-        return match ($citizenshipDigit) {
-            '0' => 'south_african_citizen',
-            '1' => 'permanent_resident',
-            '2' => 'refugee',
-            default => null,
-        };
+        return IdentityNumber::fromInput($idNumber)?->citizenship()?->value;
     }
-
 
     /**
      * Checks if a South African ID number uses the legacy format.
@@ -537,20 +289,13 @@ final class SouthAfricanIDValidator
      * @param string $idNumber The South African ID number to check.
      *
      * @return bool True if legacy format (race indicators 0-7), false otherwise.
+     *
+     * @psalm-pure
      */
     public static function isLegacyID(string $idNumber): bool
     {
-        $sanitised = self::sanitiseNumber($idNumber);
-
-        if (\strlen($sanitised) !== 13) {
-            return false;
-        }
-
-        $raceIndicator = $sanitised[11];
-
-        return \in_array($raceIndicator, ['0', '1', '2', '3', '4', '5', '6', '7'], true);
+        return IdentityNumber::fromInput($idNumber)?->raceIndicator()?->isLegacy() === true;
     }
-
 
     /**
      * Batch validates multiple South African ID numbers.
@@ -559,14 +304,15 @@ final class SouthAfricanIDValidator
      *
      * @param array<int|string, scalar> $idNumbers Array of ID numbers to validate.
      *
-     * @return array<string,?bool> Array keyed by ID number with validation results.
+     * @return array<int|string, bool|null> Array keyed by ID number with validation results. PHP stores an
+     *                                       all-digit ID number key as an int.
      */
     public static function batchValidate(array $idNumbers): array
     {
         $results = [];
 
         foreach ($idNumbers as $idNumber) {
-            if (!\is_string($idNumber)) {
+            if (!is_string($idNumber)) {
                 continue;
             }
 
@@ -575,7 +321,6 @@ final class SouthAfricanIDValidator
 
         return $results;
     }
-
 
     /**
      * Checks if two South African IDs would be duplicates.
@@ -588,18 +333,11 @@ final class SouthAfricanIDValidator
      * @param string $id2 Second South African ID number.
      *
      * @return bool True if they share the same first 11 digits, false otherwise.
+     *
+     * @psalm-pure
      */
     public static function wouldBeDuplicates(string $id1, string $id2): bool
     {
-        $sanitised1 = self::sanitiseNumber($id1);
-        $sanitised2 = self::sanitiseNumber($id2);
-
-        // Both must be valid 13-digit IDs
-        if (\strlen($sanitised1) !== 13 || \strlen($sanitised2) !== 13) {
-            return false;
-        }
-
-        // Compare first 11 digits
-        return \str_starts_with($sanitised1, \substr($sanitised2, 0, 11));
+        return IdentityNumber::fromInput($id1)?->sharesFirstElevenDigitsWith(IdentityNumber::fromInput($id2)) === true;
     }
 }

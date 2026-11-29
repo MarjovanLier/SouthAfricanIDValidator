@@ -1,0 +1,26 @@
+#:schema https://github.com/PHPantom-dev/phpantom_lsp/raw/main/config-schema.json
+
+# Every diagnostic phpantom offers is on; nothing is ignored.
+[php]
+version = "8.4"
+
+[diagnostics]
+unresolved-member-access = true
+extra-arguments = true
+magic-properties = true
+partial-union-members = true
+possibly-empty-mismatches = true
+partial-union-mismatches = true
+docblock-type-mismatches = true
+unhandled-exceptions = true
+unused-parameters = true
+# Error stays unchecked, as phpantom ships it (its default also lists LogicException and RuntimeException,
+# which are checked here). phpantom's stubs mark calls such as sprintf() and str_repeat() as throwing
+# ValueError and ArgumentCountError whatever the arguments; PHPStan and mago check reachability and report
+# those @throws tags as too wide.
+unchecked-exceptions = ["Error"]
+workspace = true
+
+[phpmd]
+command = "vendor/bin/phpmd"
+ruleset = "phpmd.xml"
