@@ -42,6 +42,10 @@
 !phpunit.xml
 !phpcs.xml
 !phpstan.neon
+!psalm.xml
+!mago.toml
+!phpforge.toml
+!.phpantom.toml
 !phpmd.xml
 !pint.json
 !rector.php

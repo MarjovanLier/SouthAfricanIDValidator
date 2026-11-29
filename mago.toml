@@ -1,0 +1,118 @@
+#:schema https://mago.carthage.software/1.61.0/schema.json
+# For full documentation, see https://mago.carthage.software/1.61.0/en/tools/overview/
+version = "1"
+php-version = "8.4.0"
+
+[source]
+workspace = "."
+paths = ["src", "tests", "rector.php", ".phan/config.php"]
+includes = ["vendor"]
+excludes = []
+
+[source.glob]
+literal-separator = true
+
+[formatter]
+print-width = 120
+tab-width = 4
+use-tabs = false
+# phpforge's SuspiciousBinaryOperationInspection asks for brackets that show operator priority.
+omit-redundant-arithmetic-binary-expression-parentheses = false
+omit-redundant-bitwise-binary-expression-parentheses = false
+preserve-redundant-logical-binary-expression-parentheses = true
+
+[linter]
+integrations = ["phpunit"]
+minimum-fail-level = "Note"
+
+# Rules that are off by default. The PSL, WordPress, Symfony and Pest rules stay off:
+# they apply only to code that uses those libraries, and this library uses none of them.
+[linter.rules]
+ambiguous-constant-access = { enabled = true }
+ambiguous-function-call = { enabled = true }
+# Matches Rector's PreferPHPUnitThisCallRector from the PHPUnit code-quality set.
+assertion-style = { style = "this" }
+deprecated-cast = { enabled = true }
+deprecated-shell-execute-string = { enabled = true }
+deprecated-switch-semicolon = { enabled = true }
+disallowed-type-instantiation = { enabled = true }
+explicit-nullable-param = { enabled = true }
+# check-method-calls stays off: PHPUnit declares its assertions @no-named-arguments, and Phan reports every
+# named argument passed to them.
+literal-named-argument = { enabled = true }
+method-name = { enabled = true }
+missing-docs = { enabled = true }
+no-alternative-syntax = { enabled = true }
+no-array-accumulation-in-loop = { enabled = true }
+no-assign-in-argument = { enabled = true }
+no-dead-store = { enabled = true }
+no-fully-qualified-global-class-like = { enabled = true }
+no-fully-qualified-global-constant = { enabled = true }
+no-fully-qualified-global-function = { enabled = true }
+no-inline = { enabled = true }
+no-is-null = { enabled = true }
+no-iterator-to-array-in-foreach = { enabled = true }
+no-literal-namespace-string = { enabled = true }
+no-negated-ternary = { enabled = true }
+no-null-property-init = { enabled = true }
+no-parameter-shadowing = { enabled = true }
+no-redundant-else = { enabled = true }
+no-redundant-variable = { enabled = true }
+no-short-bool-cast = { enabled = true }
+no-side-effects-with-declarations = { enabled = true }
+no-underscore-class = { enabled = true }
+no-unused-closure-capture = { enabled = true }
+no-unused-global = { enabled = true }
+no-unused-static = { enabled = true }
+prefer-array-spread = { enabled = true }
+prefer-datetimeimmutable-create-from-timestamp = { enabled = true }
+prefer-early-return = { enabled = true }
+prefer-explode-over-preg-split = { enabled = true }
+prefer-self = { enabled = true }
+prefer-self-return-type = { enabled = true }
+prefer-test-attribute = { enabled = true }
+property-name = { enabled = true }
+redundant-static = { enabled = true }
+require-namespace = { enabled = true }
+sorted-integer-keys = { enabled = true }
+string-style = { enabled = true }
+switch-continue-to-break = { enabled = true }
+variable-name = { enabled = true }
+# Off by default in mago and left off: phpforge's ComparisonScalarOrderInspection, run by the
+# editor LSP, requires the opposite order (scalar on the right), and Pint's yoda_style enforces it.
+yoda-conditions = { enabled = false }
+
+[analyzer]
+plugins = []
+minimum-fail-level = "Note"
+find-unused-definitions = true
+find-unused-expressions = true
+find-unused-parameters = true
+find-overly-wide-return-types = true
+find-overly-wide-throw-types = true
+analyze-dead-code = true
+memoize-properties = true
+check-throws = true
+check-dead-catch = true
+check-throw-type-covariance = true
+unchecked-exceptions = []
+unchecked-exception-classes = []
+strict-list-index-checks = true
+strict-array-index-existence = true
+allow-array-truthy-operand = false
+allow-operator-overloading = false
+allow-side-effects-in-conditions = false
+allow-implicit-pipe-callable-types = false
+no-boolean-literal-comparison = true
+check-missing-type-hints = true
+check-closure-missing-type-hints = true
+check-arrow-function-missing-type-hints = true
+check-missing-override = true
+check-property-initialization = true
+check-use-statements = true
+check-experimental = true
+check-name-casing = true
+enforce-class-finality = true
+require-api-or-internal = true
+trust-existence-checks = false
+register-super-globals = true

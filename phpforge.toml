@@ -1,0 +1,34 @@
+# phpforge (CLI and LSP) finds this file by walking up from each PHP file.
+# Every rule runs. The rules below ship off by default and are switched on, except three that stay off:
+# - OverrideIllegalInspection: phpforge sees one file at a time and calls a legal #[Override] illegal; mago,
+#   PHPStan and Psalm all require #[Override].
+# - MultipleReturnStatementsInspection: the project uses early returns (CLAUDE.md, Development Conventions).
+# - OneTimeUseVariablesInspection: mago's side-effects-in-condition check requires impure calls to be stored in a
+#   variable before a condition reads them.
+[rules]
+BadExceptionsProcessingInspection = true
+ClassOverridesFieldOfSuperClassInspection = true
+ComparisonOperandsOrderInspection = true
+CompositionAndInheritanceInspection = true
+DisallowWritingIntoStaticPropertiesInspection = true
+DisconnectedForeachInstructionInspection = true
+EfferentObjectCouplingInspection = true
+EmptyClassInspection = true
+FixedTimeStartWithInspection = true
+InvertedIfElseConstructsInspection = true
+LongInheritanceChainInspection = true
+MultipleReturnStatementsInspection = false
+NestedAssignmentsUsageInspection = true
+NullCheckFormatInspection = true
+OffsetOperationsInspection = true
+OneTimeUseVariablesInspection = false
+OverrideIllegalInspection = false
+ParameterDefaultValueIsNotNullInspection = true
+PropertyCanBeStaticInspection = true
+SensitiveParameterInspection = true
+ShortEchoTagCanBeUsedInspection = true
+UnknownInspectionInspection = true
+UnNecessaryDoubleQuotesInspection = true
+UnqualifiedReferenceInspection = true
+UntrustedInclusionInspection = true
+UsingInclusionReturnValueInspection = true

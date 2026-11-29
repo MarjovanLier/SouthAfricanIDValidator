@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!-- Every strictness option at its strictest value; nothing is suppressed or baselined. -->
+<psalm
+    errorLevel="1"
+    phpVersion="8.4"
+    resolveFromConfigFile="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+    allowBoolToLiteralBoolComparison="false"
+    allowStringToStandInForClass="false"
+    assumeGettersMutationFree="false"
+    checkForThrowsDocblock="true"
+    checkForThrowsInGlobalScope="true"
+    disableSuppressAll="true"
+    disallowLiteralKeysOnUnshapedArrays="true"
+    ensureArrayIntOffsetsExist="true"
+    ensureArrayStringOffsetsExist="true"
+    ensureOverrideAttribute="true"
+    findUnusedBaselineEntry="true"
+    findUnusedCode="true"
+    findUnusedIssueHandlerSuppression="true"
+    findUnusedPsalmSuppress="true"
+    findUnusedVariablesAndParams="true"
+    ignoreInternalFunctionFalseReturn="false"
+    ignoreInternalFunctionNullReturn="false"
+    limitMethodComplexity="true"
+    memoizeMethodCallResults="false"
+    rememberPropertyAssignmentsAfterCall="false"
+    reportMixedIssues="true"
+    restrictReturnTypes="true"
+    runTaintAnalysis="true"
+    sealAllMethods="true"
+    sealAllProperties="true"
+    strictBinaryOperands="true"
+    strictNullableComparison="true"
+    strictOptionalCallableParams="true"
+    suggestPurityAnnotations="true"
+>
+    <projectFiles>
+        <directory name="src"/>
+        <directory name="tests"/>
+        <file name="rector.php"/>
+        <file name=".phan/config.php"/>
+        <ignoreFiles>
+            <directory name="vendor"/>
+        </ignoreFiles>
+    </projectFiles>
+
+    <plugins>
+        <pluginClass class="Psalm\PhpUnitPlugin\Plugin"/>
+    </plugins>
+</psalm>

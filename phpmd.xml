@@ -7,20 +7,14 @@
     <description>
         This ruleset defines the custom checks and standards for my PHP codebase.
     </description>
+    <!-- Every PHPMD ruleset at its default thresholds. -->
     <rule ref="rulesets/unusedcode.xml"/>
-    <rule ref="rulesets/codesize.xml">
-        <exclude name="TooManyPublicMethods"/>
-    </rule>
+    <rule ref="rulesets/codesize.xml"/>
+    <rule ref="rulesets/controversial.xml"/>
     <rule ref="rulesets/design.xml"/>
-    <rule ref="rulesets/naming.xml">
-        <exclude name="LongMethodName"/>
-    </rule>
-    <!-- PHPMD 3 added LongMethodName (default 40); descriptive test names run to 58 characters. -->
-    <rule ref="rulesets/naming.xml/LongMethodName">
-        <properties>
-            <property name="maximum" value="60"/>
-        </properties>
-    </rule>
+    <rule ref="rulesets/naming.xml"/>
+    <!-- StaticAccess is the only exclusion: the library's public API is static by design, so every caller,
+         every test included, reaches it through static calls. -->
     <rule ref="rulesets/cleancode.xml">
         <exclude name="StaticAccess"/>
     </rule>
