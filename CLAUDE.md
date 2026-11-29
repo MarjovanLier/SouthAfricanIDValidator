@@ -71,7 +71,8 @@ composer test:composer-validate # Composer validation
 - Assertions use `$this->assertX()`; PHPUnit calls take positional arguments (`@no-named-arguments`)
 - Edge cases: historical dates (1800s), boundary conditions, invalid inputs
 - Dedicated mutation killer tests for hard-to-kill mutants
-- `tests/Golden/fixtures/` holds one JSON golden file per class in `tests/Unit` and `tests/Feature`, for a later port to Rust: every library call each test and data set makes, with its result. `GoldenFileTest` replays them and fails when a test or data set has no case, so run `composer golden:record` in the same change as the test and commit the fixture diff. Tests must not read the clock or random numbers, so recording twice gives the same files. The format is in the `GoldenFileTest` and `GoldenEncoder` docblocks
+- `tests/Golden/fixtures/` holds one JSON golden file per class in `tests/Unit` and `tests/Feature`, shared with the Rust port `MarjovanLier/SouthAfricanIDValidator-rs`: every library call each test and data set makes, with its result. The Rust copy in `tests/golden` must stay byte for byte the same as these files; the Rust CI fails on any difference. `GoldenFileTest` replays them and fails when a test or data set has no case, so run `composer golden:record` in the same change as the test and commit the fixture diff. Tests must not read the clock or random numbers, so recording twice gives the same files. The format is in the `GoldenFileTest` and `GoldenEncoder` docblocks
+- Every bug, gap or fix that the Rust port finds (a fuzz finding, a proof counterexample, a surviving mutant, an untested case) comes back here first: a unit or feature test, its golden case recorded with `composer golden:record`, then the same fixtures copied to the Rust repository. A behaviour change needs the owner's approval and then lands in both libraries in the same step
 
 ## CI/CD
 
