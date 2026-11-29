@@ -52,7 +52,7 @@
   "minimum-stability": "stable",
   "require": {
     "php": "~8.4.0 || ~8.5.0 || ~8.6.0",
-    "marjovanlier/stringmanipulation": "^2.0.15"
+    "marjovanlier/stringmanipulation": "^3.0.1"
   },
   "require-dev": {
     "carthage-software/mago": ">=1.61.0",
