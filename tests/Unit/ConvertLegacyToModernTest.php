@@ -179,6 +179,37 @@ final class ConvertLegacyToModernTest extends TestCase
     }
 
     /**
+     * Tests that formatted input whose 12th character is not a digit comes back unchanged.
+     *
+     * The method reads the race indicator from the raw input, not from the digits, so a space there is not a
+     * legacy indicator.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function separatorAtRacePositionIsUnchanged(): void
+    {
+        $this->assertSame('800101 5009 004', SouthAfricanIDValidator::convertLegacyToModern('800101 5009 004'));
+    }
+
+    /**
+     * Tests that a separator inside the first 11 characters is copied into the result.
+     *
+     * Records current behaviour: the method takes the first 11 raw characters and counts the hyphen as 0 in the
+     * check digit, so the result does not pass Luhn validation.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function separatorInFirstElevenIsKept(): void
+    {
+        $result = SouthAfricanIDValidator::convertLegacyToModern('8001-015009004');
+
+        $this->assertSame('8001-01500982', $result);
+        $this->assertFalse(SouthAfricanIDValidator::luhnIDValidate($result));
+    }
+
+    /**
      * Helper method to calculate Luhn checksum for testing.
      *
      * Computed here, independently of the validator, so the tests do not trust the code under test.

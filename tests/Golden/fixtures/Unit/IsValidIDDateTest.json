@@ -253,5 +253,35 @@
                 "result": false
             }
         ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 11,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "80\u000001"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 12,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "800101\u0000"
+                ],
+                "result": false
+            }
+        ]
     }
 ]

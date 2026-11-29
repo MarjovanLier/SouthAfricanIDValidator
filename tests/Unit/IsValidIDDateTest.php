@@ -62,6 +62,9 @@ final class IsValidIDDateTest extends TestCase
         yield ['87023a'];
         // Contains non-digit character
         yield ['a80101'];
+        // The date parser throws on a NUL byte, so these must be rejected before it runs.
+        yield ["80\x0001"];
+        yield ["800101\x00"];
     }
 
     /**
