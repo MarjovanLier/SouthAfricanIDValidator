@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-versions: ["8.4", "8.5"]
+        php-versions: ["8.4", "8.5", "8.6"]
 
     steps:
       # This step checks out a copy of your repository.
@@ -87,10 +87,16 @@ jobs:
         if: steps.parallel-lint.outcome == 'success'
         run: composer test:code-style
 
+      # This step runs the mago formatter check, linter and analyser.
+      - name: Run mago
+        id: mago
+        if: steps.code-style.outcome == 'success'
+        run: composer test:mago
+
       # This step runs tests with PHPMD.
       - name: Run tests with PHPMD
         id: phpmd
-        if: steps.code-style.outcome == 'success'
+        if: steps.mago.outcome == 'success'
         run: composer test:phpmd
 
       # This step runs tests with PHPUnit.
@@ -111,10 +117,16 @@ jobs:
         if: steps.infection.outcome == 'success'
         run: composer test:phpstan
 
+      # This step runs static analysis with Psalm.
+      - name: Run static analysis with Psalm
+        id: psalm
+        if: steps.phpstan.outcome == 'success'
+        run: composer test:psalm
+
       # This step runs static analysis with Phan.
       - name: Run static analysis with phan
         id: phan
-        if: steps.phpstan.outcome == 'success'
+        if: steps.psalm.outcome == 'success'
         run: composer test:phan
 
       # This step runs Rector for code quality.
