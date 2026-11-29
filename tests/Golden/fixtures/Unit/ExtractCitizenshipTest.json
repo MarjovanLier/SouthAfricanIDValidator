@@ -61,6 +61,76 @@
     },
     {
         "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithEveryInvalidDigit",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009487"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009587"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009687"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009787"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009887"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009987"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipDoesNotValidate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009180"
+                ],
+                "result": "permanent_resident"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
         "test": "extractCitizenshipWithInvalidLength",
         "dataSet": null,
         "calls": [

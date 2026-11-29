@@ -21,6 +21,24 @@
                     10
                 ],
                 "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    0
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    -8
+                ],
+                "result": null
             }
         ]
     },

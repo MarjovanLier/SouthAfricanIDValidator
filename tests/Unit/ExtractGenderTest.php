@@ -174,4 +174,29 @@ final class ExtractGenderTest extends TestCase
         $result = SouthAfricanIDValidator::extractGender($maleId);
         $this->assertSame('male', $result, '5000 should be male');
     }
+
+    /**
+     * Tests that extractGender reads only the sequence number and does not validate the ID.
+     *
+     * Records current behaviour: an invalid citizenship digit or checksum still gives a gender.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function extractGenderDoesNotValidate(): void
+    {
+        $this->assertSame('male', SouthAfricanIDValidator::extractGender('8001015009387'), 'Citizenship digit 3');
+        $this->assertSame('female', SouthAfricanIDValidator::extractGender('8001014999000'), 'Bad checksum');
+    }
+
+    /**
+     * Tests that a fullwidth digit is not read as a digit, so the input is too short.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function extractGenderWithFullwidthDigit(): void
+    {
+        $this->assertNull(SouthAfricanIDValidator::extractGender("\u{FF18}001015009087"));
+    }
 }

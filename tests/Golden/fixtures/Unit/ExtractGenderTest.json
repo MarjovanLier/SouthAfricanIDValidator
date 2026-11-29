@@ -231,5 +231,43 @@
                 "result": "male"
             }
         ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderDoesNotValidate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001015009387"
+                ],
+                "result": "male"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001014999000"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFullwidthDigit",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "\uff18001015009087"
+                ],
+                "result": null
+            }
+        ]
     }
 ]

@@ -106,6 +106,31 @@
     },
     {
         "testClass": "Unit\\WouldBeDuplicatesTest",
+        "test": "wouldBeDuplicatesDoesNotValidate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "wouldBeDuplicates",
+                "arguments": [
+                    "0000000000000",
+                    "0000000000001"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "wouldBeDuplicates",
+                "arguments": [
+                    "0000000000000",
+                    "0000000000100"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\WouldBeDuplicatesTest",
         "test": "wouldBeDuplicatesWithFormattedIds",
         "dataSet": null,
         "calls": [

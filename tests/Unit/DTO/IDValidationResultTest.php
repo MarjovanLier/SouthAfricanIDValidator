@@ -15,6 +15,8 @@ use PHPUnit\Framework\Exception;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
+use function in_array;
+
 /**
  * Unit tests for the IDValidationResult DTO.
  */
@@ -61,6 +63,30 @@ final class IDValidationResultTest extends TestCase
         $this->assertNull($idValidationResult->citizenship);
         $this->assertFalse($idValidationResult->isLegacy);
         $this->assertNull($idValidationResult->raceIndicator);
+    }
+
+    /**
+     * Tests that isLegacy follows the race indicator, for every indicator.
+     *
+     * @throws ExpectationFailedException
+     */
+    #[Test]
+    public function isLegacyFollowsRaceIndicator(): void
+    {
+        foreach (RaceIndicator::cases() as $raceIndicator) {
+            $idValidationResult = new IDValidationResult(
+                valid: true,
+                dateComponents: null,
+                gender: null,
+                citizenship: null,
+                raceIndicator: $raceIndicator,
+            );
+
+            // Every indicator except the two post-1994 ones (digits 8 and 9) is legacy.
+            $isModern = in_array($raceIndicator, [RaceIndicator::Unspecified, RaceIndicator::Unknown], strict: true);
+
+            $this->assertSame(!$isModern, $idValidationResult->isLegacy, $raceIndicator->name);
+        }
     }
 
     /**

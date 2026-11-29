@@ -208,5 +208,44 @@
                 "result": false
             }
         ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdDoesNotValidate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "1234567890123"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009000"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009307"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009080"
+                ],
+                "result": false
+            }
+        ]
     }
 ]

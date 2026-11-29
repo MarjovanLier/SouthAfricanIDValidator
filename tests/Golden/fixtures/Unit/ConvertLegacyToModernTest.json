@@ -142,45 +142,5 @@
                 "result": true
             }
         ]
-    },
-    {
-        "testClass": "Unit\\ConvertLegacyToModernTest",
-        "test": "separatorAtRacePositionIsUnchanged",
-        "dataSet": null,
-        "calls": [
-            {
-                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
-                "method": "convertLegacyToModern",
-                "arguments": [
-                    "800101 5009 004",
-                    8
-                ],
-                "result": "800101 5009 004"
-            }
-        ]
-    },
-    {
-        "testClass": "Unit\\ConvertLegacyToModernTest",
-        "test": "separatorInFirstElevenIsKept",
-        "dataSet": null,
-        "calls": [
-            {
-                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
-                "method": "convertLegacyToModern",
-                "arguments": [
-                    "8001-015009004",
-                    8
-                ],
-                "result": "8001-01500982"
-            },
-            {
-                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
-                "method": "luhnIDValidate",
-                "arguments": [
-                    "8001-01500982"
-                ],
-                "result": false
-            }
-        ]
     }
 ]

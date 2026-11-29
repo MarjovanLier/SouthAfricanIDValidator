@@ -144,5 +144,36 @@
                 }
             }
         ]
+    },
+    {
+        "testClass": "Unit\\Enum\\GenderTest",
+        "test": "fromSequenceNumberOutOfRange",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    -1
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Female",
+                    "value": "female"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    10000
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Male",
+                    "value": "male"
+                }
+            }
+        ]
     }
 ]

@@ -38,6 +38,10 @@ final class IDValidationResultArrayAccessTest extends TestCase
         $this->assertTrue($idValidationResult->offsetExists('is_legacy'));
         $this->assertTrue($idValidationResult->offsetExists('race_indicator'));
         $this->assertFalse($idValidationResult->offsetExists('invalid_key'));
+        // Offsets are compared strictly, so case and type must match.
+        $this->assertFalse($idValidationResult->offsetExists('VALID'));
+        $this->assertFalse($idValidationResult->offsetExists(0));
+        $this->assertFalse($idValidationResult->offsetExists(offset: null));
     }
 
     /**
@@ -120,5 +124,9 @@ final class IDValidationResultArrayAccessTest extends TestCase
         yield 'boolean offset shows value' => [true, 'Invalid offset "1".'];
         // Non-scalar uses gettype()
         yield 'array offset shows type' => [['test'], 'Invalid offset "array".'];
+        yield 'null offset shows type' => [null, 'Invalid offset "NULL".'];
+        // Boolean false becomes an empty string when cast to string
+        yield 'false offset shows empty' => [false, 'Invalid offset "".'];
+        yield 'zero offset shows zero' => [0, 'Invalid offset "0".'];
     }
 }
