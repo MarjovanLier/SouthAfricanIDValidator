@@ -43,7 +43,7 @@ applying the Luhn algorithm for checksum digit validation.
 - **Birth Date Validation**: 
   - Validates encoded birth dates with proper calendar checks
   - Supports historical IDs (the 13-digit system was introduced in 1980-81 for all citizens)
-  - Rejects dates more than 130 years in the past or in the future
+  - Accepts a YYMMDD date when it is a calendar date in the 1800s, 1900s or 2000s; the current date is not read
 - **Component Verification**:
   - Gender digit validation (positions 7-10)
   - Citizenship status validation (position 11: 0, 1, or 2)
@@ -204,6 +204,34 @@ Then, run the following command to execute the unit tests included with the pack
 ```bash
 composer tests
 ```
+
+### How the library is tested
+
+```text
+PHP unit and feature tests ──record──> golden files ──replay──> PHP GoldenFileTest
+                                           │  (byte for byte the same in both repositories)
+                                           └─────────replay──> Rust port's golden test
+
+generated inputs ──> this library (tools/oracle.php in the Rust port) ──┐
+        └──────────> Rust port ─────────────────────────────────────────┴──> every result equal
+```
+
+- **Unit tests** (`tests/Unit`): each public method and internal class, with data providers for valid,
+  invalid and edge inputs, including dedicated tests for mutants that were hard to kill.
+- **Feature tests** (`tests/Feature`): realistic use through the public API, such as bulk validation,
+  formatted and malicious input, accessibility and compliance scenarios.
+- **Golden files** (`tests/Golden/fixtures`): every library call that each unit and feature test and
+  data set makes, with its result. `GoldenFileTest` replays them and fails when a test has no case;
+  `composer golden:record` records them again after a test changes.
+- **Coverage and mutation testing**: PHPUnit enforces 100% line coverage, and Infection enforces a
+  100% mutation score (MSI and covered MSI).
+- **Static analysis**: PHPStan at level max, Psalm at level 1, Phan, mago, PHPMD and Rector, with
+  nothing suppressed.
+- **Rust port** ([SouthAfricanIDValidator-rs](https://github.com/MarjovanLier/SouthAfricanIDValidator-rs)):
+  it replays the same golden files, ports every unit and feature test, compares tens of thousands of
+  generated inputs with this library, and adds fuzz tests and formal proofs (Kani and Verus). Any bug or
+  untested case it finds comes back here first as a test with its golden case, so both libraries stay
+  identical.
 
 ## Contributing
 
