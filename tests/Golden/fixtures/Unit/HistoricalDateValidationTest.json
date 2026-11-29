@@ -281,6 +281,14 @@
                     "960314"
                 ],
                 "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "500101"
+                ],
+                "result": true
             }
         ]
     },

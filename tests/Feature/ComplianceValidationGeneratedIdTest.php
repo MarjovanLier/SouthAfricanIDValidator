@@ -11,7 +11,6 @@ use PHPUnit\Framework\Exception;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
-use function date;
 use function get_class_vars;
 use function substr;
 
@@ -42,15 +41,19 @@ final class ComplianceValidationGeneratedIdTest extends TestCase
      * Supplies one generated ID number per birth year of a person under 18.
      *
      * @return array<string, array{string}>
+     *
+     * @psalm-pure
      */
     public static function provideMinorIds(): array
     {
-        $currentYear = (int) date(format: 'Y');
+        // A fixed year, not the clock, so the golden file does not change with the calendar. The library does not
+        // read the clock.
+        $referenceYear = 2026;
         $minorIds = [];
 
         // Generate birth years for minors (under 18)
         for ($age = 0; $age < 18; $age++) {
-            $minorBirthYear = substr((string) ($currentYear - $age), offset: -2);
+            $minorBirthYear = substr((string) ($referenceYear - $age), offset: -2);
             $minorId = "{$minorBirthYear}01015000008";
 
             // Calculate correct checksum

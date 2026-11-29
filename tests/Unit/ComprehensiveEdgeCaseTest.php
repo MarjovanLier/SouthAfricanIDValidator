@@ -11,8 +11,6 @@ use PHPUnit\Framework\Exception;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
-use function date;
-use function date_create;
 use function sprintf;
 use function strlen;
 
@@ -56,17 +54,17 @@ final class ComprehensiveEdgeCaseTest extends TestCase
             'ID with year 00 on 31 December must validate (could be 1900 or 2000)',
         );
 
-        // Current year boundary
-        $currentYear = date(format: 'y');
-        $prefix1 = "{$currentYear}0101500000";
-        $prefix2 = "{$currentYear}1231500000";
+        // Year boundary of a fixed year (2026), not the clock, so the golden file does not change with the
+        // calendar. The library does not read the clock.
+        $prefix1 = '260101500000';
+        $prefix2 = '261231500000';
         $this->assertTrue(
             SouthAfricanIDValidator::luhnIDValidate($prefix1 . self::checkDigitFor($prefix1)),
-            sprintf('ID with current year %s on 1 January must validate', $currentYear),
+            'ID with year 26 on 1 January must validate',
         );
         $this->assertTrue(
             SouthAfricanIDValidator::luhnIDValidate($prefix2 . self::checkDigitFor($prefix2)),
-            sprintf('ID with current year %s on 31 December must validate', $currentYear),
+            'ID with year 26 on 31 December must validate',
         );
     }
 
@@ -282,12 +280,11 @@ final class ComprehensiveEdgeCaseTest extends TestCase
     #[Test]
     public function futureDateHandling(): void
     {
-        // Generate a future date ID
-        $tomorrow = date_create(datetime: 'tomorrow');
-        $this->assertNotFalse($tomorrow, 'The relative date "tomorrow" must be parsed');
-        $year = $tomorrow->format(format: 'y');
-        $month = $tomorrow->format(format: 'm');
-        $day = $tomorrow->format(format: 'd');
+        // A date after the day this test was written (29 November 2026), fixed rather than read from the clock so
+        // the golden file does not change every day. The library does not read the clock.
+        $year = '26';
+        $month = '11';
+        $day = '30';
 
         $prefix = "{$year}{$month}{$day}500000";
 

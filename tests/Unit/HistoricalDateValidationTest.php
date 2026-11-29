@@ -14,9 +14,6 @@ use PHPUnit\Framework\Exception;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
-use function date;
-use function substr;
-
 /**
  * Verifies that isValidIDDate accepts dates from the 1800s, 1900s and 2000s and applies the leap year rules.
  */
@@ -28,24 +25,21 @@ final class HistoricalDateValidationTest extends TestCase
      * Provides test cases for historical date validation.
      *
      * @return Iterator<int, array{string, bool, string}>
+     *
+     * @psalm-impure
      */
     public static function provideHistoricalDates(): Iterator
     {
-        // Calculate year that would be 130 years ago
-        $currentYear = (int) date(format: 'Y');
-        $year130YearsAgo = $currentYear - 130;
-        $yy130YearsAgo = substr((string) $year130YearsAgo, offset: -2);
         // Historical cases that should be valid
         yield ['960314', true, '1896-03-14 should be valid (90-year-old in 1986)'];
         yield ['950515', true, '1895-05-15 should be valid if within 130 years'];
         yield ['940101', true, '1894-01-01 should be valid if within 130 years'];
-        // Edge case: exactly 130 years ago (should be valid)
-        yield ["{$yy130YearsAgo}0101", true, 'Exactly 130 years ago should be valid'];
-        // Too old (more than 130 years)
-        yield ['920101', $year130YearsAgo > 1892, '1892-01-01 validity depends on current year'];
-        yield ['900101', $year130YearsAgo > 1890, '1890-01-01 validity depends on current year'];
-        // Future dates should be invalid
-        yield ['990101', $currentYear < 2099, '2099-01-01 should be invalid as future date'];
+        // The library does not read the clock, so these dates are fixed: a date that is valid in one century is
+        // valid whatever the current year.
+        yield ['960101', true, '1896-01-01 (130 years before 2026) should be valid'];
+        yield ['920101', true, '920101 should be valid as 1892 or 1992'];
+        yield ['900101', true, '900101 should be valid as 1890 or 1990'];
+        yield ['990101', true, '990101 should be valid as 1899 or 1999'];
         // Invalid dates
         yield ['000000', false, 'Month and day cannot be 0'];
         yield ['001301', false, 'Invalid month (13)'];
@@ -111,16 +105,11 @@ final class HistoricalDateValidationTest extends TestCase
         // Let's test with some known valid IDs
 
         // Test edge case where YY could be 1800s, 1900s, or 2000s
-        // The validator should accept it if any interpretation results in valid age
-        $currentYear = (int) date(format: 'Y');
-
-        // Test a date that could only be 1900s (too old for 2000s, too young for 1800s)
-        if ($currentYear >= 2050) {
-            $this->assertTrue(
-                SouthAfricanIDValidator::isValidIDDate(date: '500101'),
-                '500101 should be interpreted as 1950 when tested after 2050',
-            );
-        }
+        // The validator accepts it if it is a calendar date in any of them, whatever the current year
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '500101'),
+            '500101 should be valid as 1850, 1950 or 2050',
+        );
     }
 
     /**
@@ -136,21 +125,15 @@ final class HistoricalDateValidationTest extends TestCase
         // 95 could be 1895, 1995, or 2095
         // The validator should pick the one that results in a valid age
 
-        $currentYear = (int) date(format: 'Y');
-
-        // For recent years, should pick 1995
-        if ($currentYear >= 2020 && $currentYear < 2095) {
-            $this->assertTrue(
-                SouthAfricanIDValidator::isValidIDDate(date: '950101'),
-                '950101 should be interpreted as 1995 in current context',
-            );
-        }
-
-        // Test ambiguous cases
-        $twoDigitYear = substr((string) ($currentYear - 50), offset: -2);
         $this->assertTrue(
-            SouthAfricanIDValidator::isValidIDDate("{$twoDigitYear}0101"),
-            'Date from 50 years ago should be valid',
+            SouthAfricanIDValidator::isValidIDDate(date: '950101'),
+            '950101 should be valid as 1895, 1995 or 2095',
+        );
+
+        // Test ambiguous cases: 50 years before 2026, a fixed year because the library does not read the clock
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '760101'),
+            'Date from 50 years before 2026 should be valid',
         );
     }
 
