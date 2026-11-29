@@ -23,7 +23,7 @@ Enums use static factory methods (fromDigit, fromSequenceNumber).
 ## Quality Standards
 
 - **100% line coverage** enforced by PHPUnit config (non-negotiable)
-- **90% mutation score** enforced by Infection
+- **100% mutation score** (MSI and covered MSI) enforced by Infection; reshape code that only has equivalent mutants
 - **PHPStan level max** with bleeding edge, strict, deprecation and PHPUnit rules, every exception checked
 - **Psalm error level 1**, **Phan** with every applicable plugin, **mago** lint (every applicable rule) and analyse
 - **PHPMD** every ruleset; only StaticAccess is excluded (static public API)
@@ -38,7 +38,7 @@ Enums use static factory methods (fromDigit, fromSequenceNumber).
 ```bash
 composer tests                  # Run ALL quality checks (required before commit)
 composer test:phpunit           # Unit tests + 100% coverage
-composer test:infection         # Mutation testing (90% MSI)
+composer test:infection         # Mutation testing (100% MSI)
 composer test:phpstan           # Static analysis (level max)
 composer test:psalm             # Static analysis (error level 1)
 composer test:mago              # mago fmt --check, lint, analyze
