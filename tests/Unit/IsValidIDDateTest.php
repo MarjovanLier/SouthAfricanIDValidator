@@ -4,89 +4,103 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
+use Iterator;
+use MarjovanLier\SouthAfricanIDValidator\Internal\DateOfBirth;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
+use function sprintf;
+use function substr;
+
+/**
+ * Verifies isValidIDDate against valid and invalid YYMMDD date portions.
+ */
 #[CoversMethod(SouthAfricanIDValidator::class, 'isValidIDDate')]
+#[CoversMethod(DateOfBirth::class, 'isValid')]
 final class IsValidIDDateTest extends TestCase
 {
     /**
      * Provides valid ID date portions for testing.
      *
-     * @return array<array<string>>
+     * @return Iterator<int, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function provideValidIDDates(): array
+    public static function provideValidIDDates(): Iterator
     {
-        return [
-            ['880101'],
-            ['990101'],
-            ['000229'],
-            ['010101'],
-            ['181229'],
-            ['200229'],
-        ];
+        yield ['880101'];
+        yield ['990101'];
+        yield ['000229'];
+        yield ['010101'];
+        yield ['181229'];
+        yield ['200229'];
     }
-
 
     /**
      * Provides invalid ID date portions for testing.
      *
-     * @return array<array<string>>
+     * @return Iterator<int, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function provideInvalidIDDates(): array
+    public static function provideInvalidIDDates(): Iterator
     {
-        return [
-            ['870230'],
-            ['990230'],
-            ['000230'],
-            ['010299'],
-            ['01013'],
-            ['0110111'],
-            ['170229'],
-            ['180229'],
-            ['190229'],
-            ['87023a'], // Contains non-digit character
-            ['a80101'], // Contains non-digit character
-        ];
+        yield ['870230'];
+        yield ['990230'];
+        yield ['000230'];
+        yield ['010299'];
+        yield ['01013'];
+        yield ['0110111'];
+        yield ['170229'];
+        yield ['180229'];
+        yield ['190229'];
+        yield ['87023a'];
+        // Contains non-digit character
+        yield ['a80101'];
     }
 
-
     /**
+     * Tests that every valid date portion passes validation.
+     *
      * @throws ExpectationFailedException
      * @throws Exception
      */
+    #[Test]
     #[DataProvider('provideValidIDDates')]
-    public function testValidIdDates(string $date): void
+    public function validIdDates(string $date): void
     {
-        $year = \substr($date, 0, 2);
-        $month = \substr($date, 2, 2);
-        $day = \substr($date, 4, 2);
+        $year = substr($date, offset: 0, length: 2);
+        $month = substr($date, offset: 2, length: 2);
+        $day = substr($date, offset: 4, length: 2);
 
-        self::assertTrue(
+        $this->assertTrue(
             SouthAfricanIDValidator::isValidIDDate($date),
-            \sprintf('Valid date must pass validation: %s (YY=%s, MM=%s, DD=%s)', $date, $year, $month, $day),
+            sprintf('Valid date must pass validation: %s (YY=%s, MM=%s, DD=%s)', $date, $year, $month, $day),
         );
     }
 
-
     /**
+     * Tests that every invalid date portion fails validation.
+     *
      * @throws ExpectationFailedException
      * @throws Exception
      */
+    #[Test]
     #[DataProvider('provideInvalidIDDates')]
-    public function testInvalidIdDates(string $date): void
+    public function invalidIdDates(string $date): void
     {
-        $year = \substr($date, 0, 2);
-        $month = \substr($date, 2, 2);
-        $day = \substr($date, 4, 2);
+        $year = substr($date, offset: 0, length: 2);
+        $month = substr($date, offset: 2, length: 2);
+        $day = substr($date, offset: 4, length: 2);
 
-        self::assertFalse(
+        $this->assertFalse(
             SouthAfricanIDValidator::isValidIDDate($date),
-            \sprintf('Invalid date must fail validation: %s (YY=%s, MM=%s, DD=%s)', $date, $year, $month, $day),
+            sprintf('Invalid date must fail validation: %s (YY=%s, MM=%s, DD=%s)', $date, $year, $month, $day),
         );
     }
 }

@@ -4,60 +4,61 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
+use Iterator;
+use MarjovanLier\SouthAfricanIDValidator\Internal\DateOfBirth;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
+use function date;
+use function substr;
+
+/**
+ * Verifies that isValidIDDate accepts dates from the 1800s, 1900s and 2000s and applies the leap year rules.
+ */
 #[CoversMethod(SouthAfricanIDValidator::class, 'isValidIDDate')]
+#[CoversMethod(DateOfBirth::class, 'isValid')]
 final class HistoricalDateValidationTest extends TestCase
 {
     /**
      * Provides test cases for historical date validation.
      *
-     * @return (bool|string)[][]
+     * @return Iterator<int, array{string, bool, string}>
      */
-    public static function provideHistoricalDates(): array
+    public static function provideHistoricalDates(): Iterator
     {
         // Calculate year that would be 130 years ago
-        $currentYear = (int) \date('Y');
+        $currentYear = (int) date(format: 'Y');
         $year130YearsAgo = $currentYear - 130;
-        $yy130YearsAgo = \substr((string) $year130YearsAgo, -2);
-
-        return [
-            // Historical cases that should be valid
-            ['960314', true, '1896-03-14 should be valid (90-year-old in 1986)'],
-            ['950515', true, '1895-05-15 should be valid if within 130 years'],
-            ['940101', true, '1894-01-01 should be valid if within 130 years'],
-
-            // Edge case: exactly 130 years ago (should be valid)
-            [$yy130YearsAgo . '0101', true, "Exactly 130 years ago should be valid"],
-
-            // Too old (more than 130 years)
-            ['920101', $year130YearsAgo > 1892, '1892-01-01 validity depends on current year'],
-            ['900101', $year130YearsAgo > 1890, '1890-01-01 validity depends on current year'],
-
-            // Future dates should be invalid
-            ['990101', $currentYear < 2099, '2099-01-01 should be invalid as future date'],
-
-            // Invalid dates
-            ['000000', false, 'Month and day cannot be 0'],
-            ['001301', false, 'Invalid month (13)'],
-            ['000231', false, 'Invalid day for February'],
-
-            // 2000s dates
-            ['000101', true, '2000-01-01 should be valid'],
-            ['010101', true, '2001-01-01 should be valid'],
-            ['240101', true, '2024-01-01 should be valid'],
-
-            // Leap year handling
-            ['000229', true, '2000-02-29 is valid (leap year)'],
-            ['960229', true, '1896-02-29 is valid (leap year)'],
-            ['010229', false, '2001-02-29 is invalid (not a leap year)'],
-            ['970229', false, '1897-02-29 is invalid (not a leap year)'],
-        ];
+        $yy130YearsAgo = substr((string) $year130YearsAgo, offset: -2);
+        // Historical cases that should be valid
+        yield ['960314', true, '1896-03-14 should be valid (90-year-old in 1986)'];
+        yield ['950515', true, '1895-05-15 should be valid if within 130 years'];
+        yield ['940101', true, '1894-01-01 should be valid if within 130 years'];
+        // Edge case: exactly 130 years ago (should be valid)
+        yield ["{$yy130YearsAgo}0101", true, 'Exactly 130 years ago should be valid'];
+        // Too old (more than 130 years)
+        yield ['920101', $year130YearsAgo > 1892, '1892-01-01 validity depends on current year'];
+        yield ['900101', $year130YearsAgo > 1890, '1890-01-01 validity depends on current year'];
+        // Future dates should be invalid
+        yield ['990101', $currentYear < 2099, '2099-01-01 should be invalid as future date'];
+        // Invalid dates
+        yield ['000000', false, 'Month and day cannot be 0'];
+        yield ['001301', false, 'Invalid month (13)'];
+        yield ['000231', false, 'Invalid day for February'];
+        // 2000s dates
+        yield ['000101', true, '2000-01-01 should be valid'];
+        yield ['010101', true, '2001-01-01 should be valid'];
+        yield ['240101', true, '2024-01-01 should be valid'];
+        // Leap year handling
+        yield ['000229', true, '2000-02-29 is valid (leap year)'];
+        yield ['960229', true, '1896-02-29 is valid (leap year)'];
+        yield ['010229', false, '2001-02-29 is invalid (not a leap year)'];
+        yield ['970229', false, '1897-02-29 is invalid (not a leap year)'];
     }
 
     /**
@@ -69,11 +70,12 @@ final class HistoricalDateValidationTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
+    #[Test]
     #[DataProvider('provideHistoricalDates')]
-    public function testHistoricalDateValidation(string $date, bool $expected, string $description): void
+    public function historicalDateValidation(string $date, bool $expected, string $description): void
     {
         $result = SouthAfricanIDValidator::isValidIDDate($date);
-        self::assertSame($expected, $result, $description);
+        $this->assertSame($expected, $result, $description);
     }
 
     /**
@@ -81,12 +83,13 @@ final class HistoricalDateValidationTest extends TestCase
      *
      * @throws ExpectationFailedException
      */
-    public function testEighteenHundredsSpecificDate(): void
+    #[Test]
+    public function eighteenHundredsSpecificDate(): void
     {
         // Test a date in the 1890s to ensure '18' century is needed
         // This kills the ArrayItemRemoval mutation that tries to remove '18'
-        $result = SouthAfricanIDValidator::isValidIDDate('951231');
-        self::assertTrue($result, 'Expected 951231 to be valid as it could be 1895-12-31');
+        $result = SouthAfricanIDValidator::isValidIDDate(date: '951231');
+        $this->assertTrue($result, 'Expected 951231 to be valid as it could be 1895-12-31');
     }
 
     /**
@@ -95,11 +98,12 @@ final class HistoricalDateValidationTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testSpecificHistoricalScenarios(): void
+    #[Test]
+    public function specificHistoricalScenarios(): void
     {
         // Test that date validation accepts historical dates
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate('960314'),
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '960314'),
             'Date 960314 (could be 1896 or 1996) should be valid',
         );
 
@@ -108,12 +112,12 @@ final class HistoricalDateValidationTest extends TestCase
 
         // Test edge case where YY could be 1800s, 1900s, or 2000s
         // The validator should accept it if any interpretation results in valid age
-        $currentYear = (int) \date('Y');
+        $currentYear = (int) date(format: 'Y');
 
         // Test a date that could only be 1900s (too old for 2000s, too young for 1800s)
         if ($currentYear >= 2050) {
-            self::assertTrue(
-                SouthAfricanIDValidator::isValidIDDate('500101'),
+            $this->assertTrue(
+                SouthAfricanIDValidator::isValidIDDate(date: '500101'),
                 '500101 should be interpreted as 1950 when tested after 2050',
             );
         }
@@ -125,26 +129,27 @@ final class HistoricalDateValidationTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testCenturyDetermination(): void
+    #[Test]
+    public function centuryDetermination(): void
     {
         // Test that the same YY can represent different centuries
         // 95 could be 1895, 1995, or 2095
         // The validator should pick the one that results in a valid age
 
-        $currentYear = (int) \date('Y');
+        $currentYear = (int) date(format: 'Y');
 
         // For recent years, should pick 1995
         if ($currentYear >= 2020 && $currentYear < 2095) {
-            self::assertTrue(
-                SouthAfricanIDValidator::isValidIDDate('950101'),
+            $this->assertTrue(
+                SouthAfricanIDValidator::isValidIDDate(date: '950101'),
                 '950101 should be interpreted as 1995 in current context',
             );
         }
 
         // Test ambiguous cases
-        $twoDigitYear = \substr((string) ($currentYear - 50), -2);
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate($twoDigitYear . '0101'),
+        $twoDigitYear = substr((string) ($currentYear - 50), offset: -2);
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate("{$twoDigitYear}0101"),
             'Date from 50 years ago should be valid',
         );
     }
@@ -154,8 +159,11 @@ final class HistoricalDateValidationTest extends TestCase
      *
      * Century years are only leap years if divisible by 400. 1900 is divisible by 100
      * but not by 400, so it was not a leap year. This tests the leap year rules.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFebruary29th1900NonLeapCenturyYear(): void
+    #[Test]
+    public function february29In1900NonLeapCenturyYear(): void
     {
         // 000229 could be interpreted as 1900-02-29 or 2000-02-29
         // 1900 was NOT a leap year (divisible by 100, not by 400)
@@ -165,8 +173,8 @@ final class HistoricalDateValidationTest extends TestCase
 
         // Since the validator tests multiple centuries and accepts if ANY is valid,
         // 000229 will be valid (interpreted as 2000-02-29)
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate('000229'),
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '000229'),
             '000229 should be valid as 2000-02-29 (2000 is a leap year)',
         );
 
@@ -178,13 +186,16 @@ final class HistoricalDateValidationTest extends TestCase
      * Tests that February 29, 2100 is correctly rejected (2100 will NOT be a leap year).
      *
      * This tests future date handling for non-leap century years.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFutureNonLeapCenturyYear2100(): void
+    #[Test]
+    public function futureNonLeapCenturyYear2100(): void
     {
         // 100229 would be interpreted as 2100-02-29
         // 2100 is NOT a leap year (divisible by 100, not by 400)
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('100229'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '100229'),
             '100229 should be invalid (2100-02-29, 2100 is not a leap year)',
         );
     }
@@ -193,8 +204,11 @@ final class HistoricalDateValidationTest extends TestCase
      * Tests validation of impossibly old dates (150+ years).
      *
      * Verifies that dates representing impossible ages are rejected.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testImpossiblyOldDates(): void
+    #[Test]
+    public function impossiblyOldDates(): void
     {
         // Test dates that would represent people over 150 years old
         // 750101 = 1875-01-01 (150 years old in 2025)
@@ -202,8 +216,8 @@ final class HistoricalDateValidationTest extends TestCase
 
         // Note: The current validator accepts any valid date in 1800s/1900s/2000s
         // This test documents current behaviour - the validator does NOT enforce age limits
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate('750101'),
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '750101'),
             '750101 is accepted as 1875-01-01 (validator does not enforce age limits)',
         );
 

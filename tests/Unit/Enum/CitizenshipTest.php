@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit\Enum;
 
 use MarjovanLier\SouthAfricanIDValidator\Enum\Citizenship;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -14,46 +16,58 @@ final class CitizenshipTest extends TestCase
 {
     /**
      * Tests that the enum has the correct values.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testEnumValues(): void
+    #[Test]
+    public function enumValues(): void
     {
-        self::assertSame('south_african_citizen', Citizenship::SouthAfricanCitizen->value);
-        self::assertSame('permanent_resident', Citizenship::PermanentResident->value);
-        self::assertSame('refugee', Citizenship::Refugee->value);
+        $this->assertSame('south_african_citizen', Citizenship::SouthAfricanCitizen->value);
+        $this->assertSame('permanent_resident', Citizenship::PermanentResident->value);
+        $this->assertSame('refugee', Citizenship::Refugee->value);
     }
 
     /**
      * Tests fromDigit with valid digits.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromDigitValid(): void
+    #[Test]
+    public function fromDigitValid(): void
     {
-        self::assertSame(Citizenship::SouthAfricanCitizen, Citizenship::fromDigit('0'));
-        self::assertSame(Citizenship::PermanentResident, Citizenship::fromDigit('1'));
-        self::assertSame(Citizenship::Refugee, Citizenship::fromDigit('2'));
+        $this->assertSame(Citizenship::SouthAfricanCitizen, Citizenship::fromDigit(digit: '0'));
+        $this->assertSame(Citizenship::PermanentResident, Citizenship::fromDigit(digit: '1'));
+        $this->assertSame(Citizenship::Refugee, Citizenship::fromDigit(digit: '2'));
     }
 
     /**
      * Tests fromDigit with invalid digits returns null.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromDigitInvalid(): void
+    #[Test]
+    public function fromDigitInvalid(): void
     {
-        self::assertNull(Citizenship::fromDigit('3'));
-        self::assertNull(Citizenship::fromDigit('4'));
-        self::assertNull(Citizenship::fromDigit('5'));
-        self::assertNull(Citizenship::fromDigit('6'));
-        self::assertNull(Citizenship::fromDigit('7'));
-        self::assertNull(Citizenship::fromDigit('8'));
-        self::assertNull(Citizenship::fromDigit('9'));
+        $this->assertNull(Citizenship::fromDigit(digit: '3'));
+        $this->assertNull(Citizenship::fromDigit(digit: '4'));
+        $this->assertNull(Citizenship::fromDigit(digit: '5'));
+        $this->assertNull(Citizenship::fromDigit(digit: '6'));
+        $this->assertNull(Citizenship::fromDigit(digit: '7'));
+        $this->assertNull(Citizenship::fromDigit(digit: '8'));
+        $this->assertNull(Citizenship::fromDigit(digit: '9'));
     }
 
     /**
      * Tests fromDigit with non-digit characters.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromDigitNonDigit(): void
+    #[Test]
+    public function fromDigitNonDigit(): void
     {
-        self::assertNull(Citizenship::fromDigit('a'));
-        self::assertNull(Citizenship::fromDigit(''));
-        self::assertNull(Citizenship::fromDigit('00'));
-        self::assertNull(Citizenship::fromDigit('-1'));
+        $this->assertNull(Citizenship::fromDigit(digit: 'a'));
+        $this->assertNull(Citizenship::fromDigit(digit: ''));
+        $this->assertNull(Citizenship::fromDigit(digit: '00'));
+        $this->assertNull(Citizenship::fromDigit(digit: '-1'));
     }
 }

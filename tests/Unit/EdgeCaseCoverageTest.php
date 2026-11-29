@@ -12,74 +12,64 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
+use MarjovanLier\SouthAfricanIDValidator\Internal\IdentityNumber;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
-use ReflectionException;
+
+use function sprintf;
+use function str_repeat;
 
 /**
  * Tests for edge cases to improve code coverage.
- *
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator
  */
+#[CoversClass(SouthAfricanIDValidator::class)]
+#[CoversClass(IdentityNumber::class)]
 final class EdgeCaseCoverageTest extends TestCase
 {
     /**
-     * Tests the edge case where preg_replace might theoretically return null.
+     * Tests that sanitising keeps only the digits for unusual inputs.
      *
-     * While preg_replace with our simple pattern should never return null,
-     * we test the null coalescing operator to ensure full code coverage.
-     *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testSanitiseNumberWithEdgeCases(): void
+    #[Test]
+    public function sanitiseNumberWithEdgeCases(): void
     {
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('sanitiseNumber');
-
         // Test normal cases
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, '123abc456');
-        self::assertSame('123456', $result, 'Expected non-digits to be removed');
+        $result = IdentityNumber::sanitise('123abc456');
+        $this->assertSame('123456', $result, 'Expected non-digits to be removed');
 
         // Test empty string
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, '');
-        self::assertSame('', $result, 'Expected empty string to remain empty');
+        $result = IdentityNumber::sanitise('');
+        $this->assertSame('', $result, 'Expected empty string to remain empty');
 
         // Test string with no digits
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, 'abcdef');
-        self::assertSame('', $result, 'Expected string with no digits to return empty string');
+        $result = IdentityNumber::sanitise('abcdef');
+        $this->assertSame('', $result, 'Expected string with no digits to return empty string');
 
         // Test string that is already all digits (optimization path)
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, '1234567890');
-        self::assertSame('1234567890', $result, 'Expected all-digit string to be returned unchanged');
+        $result = IdentityNumber::sanitise('1234567890');
+        $this->assertSame('1234567890', $result, 'Expected all-digit string to be returned unchanged');
 
         // Test with special characters
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, '!@#$%^&*()123');
-        self::assertSame('123', $result, 'Expected special characters to be removed');
+        $result = IdentityNumber::sanitise('!@#$%^&*()123');
+        $this->assertSame('123', $result, 'Expected special characters to be removed');
 
         // Test with unicode characters
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, '123αβγ456');
-        self::assertSame('123456', $result, 'Expected unicode characters to be removed');
+        $result = IdentityNumber::sanitise('123αβγ456');
+        $this->assertSame('123456', $result, 'Expected unicode characters to be removed');
 
-        // Test with null bytes (edge case for preg_replace)
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, "123\0456");
-        self::assertSame('1236', $result, 'Expected non-digit characters to be removed including null byte effects');
+        // Test with null bytes (edge case for the byte filter)
+        $result = IdentityNumber::sanitise("123\0456");
+        $this->assertSame('1236', $result, 'Expected non-digit characters to be removed including null byte effects');
 
         // Test with very long string
-        $longString = \str_repeat('a1b2c3', 1000);
-        /** @var string $result */
-        $result = $reflectionMethod->invoke(null, $longString);
-        $expected = \str_repeat('123', 1000);
-        self::assertSame($expected, $result, 'Expected long string to be processed correctly');
+        $longString = str_repeat(string: 'a1b2c3', times: 1000);
+        $result = IdentityNumber::sanitise($longString);
+        $expected = str_repeat(string: '123', times: 1000);
+        $this->assertSame($expected, $result, 'Expected long string to be processed correctly');
     }
 
     /**
@@ -87,7 +77,8 @@ final class EdgeCaseCoverageTest extends TestCase
      *
      * @throws ExpectationFailedException
      */
-    public function testUncoveredValidatorPaths(): void
+    #[Test]
+    public function uncoveredValidatorPaths(): void
     {
         // Test with various invalid formats that might trigger different paths
         $testCases = [
@@ -107,10 +98,7 @@ final class EdgeCaseCoverageTest extends TestCase
 
         foreach ($testCases as $testCase) {
             $result = SouthAfricanIDValidator::luhnIDValidate($testCase);
-            self::assertFalse(
-                $result,
-                \sprintf('Expected validation to fail for input: %s', $testCase),
-            );
+            $this->assertFalse($result, sprintf('Expected validation to fail for input: %s', $testCase));
         }
     }
 }

@@ -13,11 +13,9 @@ declare(strict_types=1);
  * here keeps it out of PHPUnit's option parser whilst the extension still
  * reads it from argv.
  */
-$argv = $_SERVER['argv'] ?? [];
-
-if (is_array($argv)) {
-    $argv[] = '--min-coverage=100';
-    $_SERVER['argv'] = $argv;
-}
+$argv = $_SERVER['argv'] ?? null;
+$argv = is_array($argv) ? $argv : [];
+$argv[] = '--min-coverage=100';
+$_SERVER['argv'] = $argv;
 
 require __DIR__ . '/../vendor/autoload.php';

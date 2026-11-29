@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
+
+use function substr;
 
 /**
  * Unit tests for the wouldBeDuplicates method in SouthAfricanIDValidator.
@@ -14,8 +18,11 @@ final class WouldBeDuplicatesTest extends TestCase
 {
     /**
      * Tests wouldBeDuplicates with IDs that share first 11 digits.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithMatchingFirst11Digits(): void
+    #[Test]
+    public function duplicatesWhenFirstElevenDigitsMatch(): void
     {
         // Same first 11 digits, different race indicators and checksums
         $id1 = '8001015009087'; // ...08 with checksum 7
@@ -23,94 +30,115 @@ final class WouldBeDuplicatesTest extends TestCase
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($id1, $id2);
 
-        self::assertTrue($result, 'IDs with same first 11 digits should be duplicates');
+        $this->assertTrue($result, 'IDs with same first 11 digits should be duplicates');
     }
 
     /**
      * Tests wouldBeDuplicates with IDs that differ in date.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithDifferentDates(): void
+    #[Test]
+    public function wouldBeDuplicatesWithDifferentDates(): void
     {
         $id1 = '8001015009087'; // Date: 800101
         $id2 = '8001025009085'; // Date: 800102 (different day)
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($id1, $id2);
 
-        self::assertFalse($result, 'IDs with different dates should not be duplicates');
+        $this->assertFalse($result, 'IDs with different dates should not be duplicates');
     }
 
     /**
      * Tests wouldBeDuplicates with IDs that differ in sequence number.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithDifferentSequence(): void
+    #[Test]
+    public function wouldBeDuplicatesWithDifferentSequence(): void
     {
         $id1 = '8001015009087'; // Sequence: 5009
         $id2 = '8001015010084'; // Sequence: 5010
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($id1, $id2);
 
-        self::assertFalse($result, 'IDs with different sequence numbers should not be duplicates');
+        $this->assertFalse($result, 'IDs with different sequence numbers should not be duplicates');
     }
 
     /**
      * Tests wouldBeDuplicates with IDs that differ in citizenship.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithDifferentCitizenship(): void
+    #[Test]
+    public function wouldBeDuplicatesWithOtherCitizenship(): void
     {
         $id1 = '8001015009087'; // Citizenship: 0
         $id2 = '8001015009186'; // Citizenship: 1
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($id1, $id2);
 
-        self::assertFalse($result, 'IDs with different citizenship should not be duplicates');
+        $this->assertFalse($result, 'IDs with different citizenship should not be duplicates');
     }
 
     /**
      * Tests wouldBeDuplicates with identical IDs.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithIdenticalIds(): void
+    #[Test]
+    public function wouldBeDuplicatesWithIdenticalIds(): void
     {
         $idNumber = '8001015009087';
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($idNumber, $idNumber);
 
-        self::assertTrue($result, 'Identical IDs should be considered duplicates');
+        $this->assertTrue($result, 'Identical IDs should be considered duplicates');
     }
 
     /**
      * Tests wouldBeDuplicates with invalid length IDs.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithInvalidLength(): void
+    #[Test]
+    public function wouldBeDuplicatesWithInvalidLength(): void
     {
         $id1 = '800101500908'; // Too short
         $id2 = '8001015009087';
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($id1, $id2);
 
-        self::assertFalse($result, 'Should return false when any ID has invalid length');
+        $this->assertFalse($result, 'Should return false when any ID has invalid length');
 
         // Both invalid
-        $result = SouthAfricanIDValidator::wouldBeDuplicates('123', '456');
-        self::assertFalse($result, 'Should return false when both IDs have invalid length');
+        $result = SouthAfricanIDValidator::wouldBeDuplicates(id1: '123', id2: '456');
+        $this->assertFalse($result, 'Should return false when both IDs have invalid length');
     }
 
     /**
      * Tests wouldBeDuplicates with formatted IDs.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithFormattedIds(): void
+    #[Test]
+    public function wouldBeDuplicatesWithFormattedIds(): void
     {
         $id1 = '80-01-01 5009-087'; // Formatted
-        $id2 = '8001015009095';      // Unformatted, same first 11 digits
+        $id2 = '8001015009095'; // Unformatted, same first 11 digits
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($id1, $id2);
 
-        self::assertTrue($result, 'Should handle formatted IDs correctly');
+        $this->assertTrue($result, 'Should handle formatted IDs correctly');
     }
 
     /**
      * Tests wouldBeDuplicates with legacy and modern IDs.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesWithLegacyAndModern(): void
+    #[Test]
+    public function wouldBeDuplicatesWithLegacyAndModern(): void
     {
         // Same first 11 digits, one legacy (0) and one modern (8)
         $legacyId = '8001015009004'; // Race indicator 0
@@ -118,13 +146,16 @@ final class WouldBeDuplicatesTest extends TestCase
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($legacyId, $modernId);
 
-        self::assertTrue($result, 'Legacy and modern IDs with same first 11 digits should be duplicates');
+        $this->assertTrue($result, 'Legacy and modern IDs with same first 11 digits should be duplicates');
     }
 
     /**
      * Tests the actual use case: when digit 9 would be needed.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testWouldBeDuplicatesRealUseCase(): void
+    #[Test]
+    public function wouldBeDuplicatesRealUseCase(): void
     {
         // Two people born on same day, same sequence, same citizenship
         // This would require one to use digit 9
@@ -133,12 +164,12 @@ final class WouldBeDuplicatesTest extends TestCase
 
         $result = SouthAfricanIDValidator::wouldBeDuplicates($person1, $person2);
 
-        self::assertTrue($result, 'These IDs would be duplicates without different race indicators');
+        $this->assertTrue($result, 'These IDs would be duplicates without different race indicators');
 
         // Verify they have same first 11 digits
-        self::assertSame(
-            \substr($person1, 0, 11),
-            \substr($person2, 0, 11),
+        $this->assertSame(
+            substr($person1, offset: 0, length: 11),
+            substr($person2, offset: 0, length: 11),
             'First 11 digits should match',
         );
     }

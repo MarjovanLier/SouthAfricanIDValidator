@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
+use Iterator;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
+
+use function str_replace;
 
 /**
  * Tests for invalid date combinations in South African ID numbers.
@@ -20,31 +24,29 @@ final class InvalidDateTest extends TestCase
     /**
      * Provides ID numbers with invalid date combinations.
      *
-     * @return string[][]
+     * @return Iterator<string, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function provideInvalidDateNumbers(): array
+    public static function provideInvalidDateNumbers(): Iterator
     {
-        return [
-            // Invalid months
-            'month 00' => ['8700015800085'],
-            'month 13' => ['8713015800085'],
-            'month 20' => ['8720015800085'],
-            'month 99' => ['8799015800085'],
-
-            // Invalid days
-            'day 00' => ['8701005800085'],
-            'day 32' => ['8701325800085'],
-            'day 40' => ['8701405800085'],
-            'day 99' => ['8701995800085'],
-
-            // Invalid month/day combinations
-            'April 31' => ['8704315800085'],
-            'June 31' => ['8706315800085'],
-            'September 31' => ['8709315800085'],
-            'November 31' => ['8711315800085'],
-            'February 30' => ['8702305800085'],
-            'February 31' => ['8702315800085'],
-        ];
+        // Invalid months
+        yield 'month 00' => ['8700015800085'];
+        yield 'month 13' => ['8713015800085'];
+        yield 'month 20' => ['8720015800085'];
+        yield 'month 99' => ['8799015800085'];
+        // Invalid days
+        yield 'day 00' => ['8701005800085'];
+        yield 'day 32' => ['8701325800085'];
+        yield 'day 40' => ['8701405800085'];
+        yield 'day 99' => ['8701995800085'];
+        // Invalid month/day combinations
+        yield 'April 31' => ['8704315800085'];
+        yield 'June 31' => ['8706315800085'];
+        yield 'September 31' => ['8709315800085'];
+        yield 'November 31' => ['8711315800085'];
+        yield 'February 30' => ['8702305800085'];
+        yield 'February 31' => ['8702315800085'];
     }
 
     /**
@@ -53,11 +55,12 @@ final class InvalidDateTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
+    #[Test]
     #[DataProvider('provideInvalidDateNumbers')]
-    public function testInvalidDates(string $idNumber): void
+    public function invalidDates(string $idNumber): void
     {
         $result = SouthAfricanIDValidator::luhnIDValidate($idNumber);
-        self::assertFalse($result, 'Invalid date should be rejected: ' . $idNumber);
+        $this->assertFalse($result, "Invalid date should be rejected: {$idNumber}");
     }
 
     /**
@@ -66,7 +69,8 @@ final class InvalidDateTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testValidDateEdgeCases(): void
+    #[Test]
+    public function validDateEdgeCases(): void
     {
         // These should be valid (using existing valid IDs as base)
         $validDates = [
@@ -78,9 +82,9 @@ final class InvalidDateTest extends TestCase
         ];
 
         foreach ($validDates as $validDate) {
-            self::assertTrue(
+            $this->assertTrue(
                 SouthAfricanIDValidator::luhnIDValidate($validDate),
-                'Valid date should be accepted: ' . $validDate,
+                "Valid date should be accepted: {$validDate}",
             );
         }
     }
@@ -91,11 +95,12 @@ final class InvalidDateTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testAllZeroDate(): void
+    #[Test]
+    public function allZeroDate(): void
     {
         $allZeroDate = '0000005800085';
         $result = SouthAfricanIDValidator::luhnIDValidate($allZeroDate);
-        self::assertFalse($result, 'All zero date should be invalid');
+        $this->assertFalse($result, 'All zero date should be invalid');
     }
 
     /**
@@ -104,24 +109,19 @@ final class InvalidDateTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testBoundaryMonths(): void
+    #[Test]
+    public function boundaryMonths(): void
     {
         // Test valid months 01-12 using a known valid ID pattern
         $baseId = '8701105800085';
 
         // Month 01 (January) - using existing valid ID
-        self::assertTrue(
-            SouthAfricanIDValidator::luhnIDValidate($baseId),
-            'January (01) should be valid',
-        );
+        $this->assertTrue(SouthAfricanIDValidator::luhnIDValidate($baseId), 'January (01) should be valid');
 
         // Month 12 would need a different checksum, so we test with modified dates
         // that we know are invalid
-        $invalidMonth13 = \str_replace('8701', '8713', $baseId);
-        self::assertFalse(
-            SouthAfricanIDValidator::luhnIDValidate($invalidMonth13),
-            'Month 13 should be invalid',
-        );
+        $invalidMonth13 = str_replace(search: '8701', replace: '8713', subject: $baseId);
+        $this->assertFalse(SouthAfricanIDValidator::luhnIDValidate($invalidMonth13), 'Month 13 should be invalid');
     }
 
     /**
@@ -130,7 +130,8 @@ final class InvalidDateTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testSpecificInvalidPatterns(): void
+    #[Test]
+    public function specificInvalidPatterns(): void
     {
         // Using the pattern from existing valid IDs but with invalid dates
         // Replace valid date with invalid ones
@@ -143,7 +144,7 @@ final class InvalidDateTest extends TestCase
 
         foreach ($patterns as $pattern) {
             $result = SouthAfricanIDValidator::luhnIDValidate($pattern);
-            self::assertNotTrue($result, 'Invalid date pattern should not be valid: ' . $pattern);
+            $this->assertNotTrue($result, "Invalid date pattern should not be valid: {$pattern}");
         }
     }
 }

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit\Enum;
 
 use MarjovanLier\SouthAfricanIDValidator\Enum\RaceIndicator;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -14,94 +16,115 @@ final class RaceIndicatorTest extends TestCase
 {
     /**
      * Tests that all enum cases have the correct values.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testEnumValues(): void
+    #[Test]
+    public function enumValues(): void
     {
-        self::assertSame('white', RaceIndicator::White->value);
-        self::assertSame('cape_coloured', RaceIndicator::CapeColoured->value);
-        self::assertSame('malay', RaceIndicator::Malay->value);
-        self::assertSame('griqua', RaceIndicator::Griqua->value);
-        self::assertSame('chinese', RaceIndicator::Chinese->value);
-        self::assertSame('indian', RaceIndicator::Indian->value);
-        self::assertSame('other_asian', RaceIndicator::OtherAsian->value);
-        self::assertSame('other_coloured', RaceIndicator::OtherColoured->value);
-        self::assertSame('unspecified', RaceIndicator::Unspecified->value);
-        self::assertSame('unknown', RaceIndicator::Unknown->value);
+        $this->assertSame('white', RaceIndicator::White->value);
+        $this->assertSame('cape_coloured', RaceIndicator::CapeColoured->value);
+        $this->assertSame('malay', RaceIndicator::Malay->value);
+        $this->assertSame('griqua', RaceIndicator::Griqua->value);
+        $this->assertSame('chinese', RaceIndicator::Chinese->value);
+        $this->assertSame('indian', RaceIndicator::Indian->value);
+        $this->assertSame('other_asian', RaceIndicator::OtherAsian->value);
+        $this->assertSame('other_coloured', RaceIndicator::OtherColoured->value);
+        $this->assertSame('unspecified', RaceIndicator::Unspecified->value);
+        $this->assertSame('unknown', RaceIndicator::Unknown->value);
     }
 
     /**
      * Tests fromDigit for all valid legacy apartheid-era digits (0-7).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromDigitLegacy(): void
+    #[Test]
+    public function fromDigitLegacy(): void
     {
-        self::assertSame(RaceIndicator::White, RaceIndicator::fromDigit('0'));
-        self::assertSame(RaceIndicator::CapeColoured, RaceIndicator::fromDigit('1'));
-        self::assertSame(RaceIndicator::Malay, RaceIndicator::fromDigit('2'));
-        self::assertSame(RaceIndicator::Griqua, RaceIndicator::fromDigit('3'));
-        self::assertSame(RaceIndicator::Chinese, RaceIndicator::fromDigit('4'));
-        self::assertSame(RaceIndicator::Indian, RaceIndicator::fromDigit('5'));
-        self::assertSame(RaceIndicator::OtherAsian, RaceIndicator::fromDigit('6'));
-        self::assertSame(RaceIndicator::OtherColoured, RaceIndicator::fromDigit('7'));
+        $this->assertSame(RaceIndicator::White, RaceIndicator::fromDigit(digit: '0'));
+        $this->assertSame(RaceIndicator::CapeColoured, RaceIndicator::fromDigit(digit: '1'));
+        $this->assertSame(RaceIndicator::Malay, RaceIndicator::fromDigit(digit: '2'));
+        $this->assertSame(RaceIndicator::Griqua, RaceIndicator::fromDigit(digit: '3'));
+        $this->assertSame(RaceIndicator::Chinese, RaceIndicator::fromDigit(digit: '4'));
+        $this->assertSame(RaceIndicator::Indian, RaceIndicator::fromDigit(digit: '5'));
+        $this->assertSame(RaceIndicator::OtherAsian, RaceIndicator::fromDigit(digit: '6'));
+        $this->assertSame(RaceIndicator::OtherColoured, RaceIndicator::fromDigit(digit: '7'));
     }
 
     /**
      * Tests fromDigit for modern digits (8-9).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromDigitModern(): void
+    #[Test]
+    public function fromDigitModern(): void
     {
-        self::assertSame(RaceIndicator::Unspecified, RaceIndicator::fromDigit('8'));
-        self::assertSame(RaceIndicator::Unknown, RaceIndicator::fromDigit('9'));
+        $this->assertSame(RaceIndicator::Unspecified, RaceIndicator::fromDigit(digit: '8'));
+        $this->assertSame(RaceIndicator::Unknown, RaceIndicator::fromDigit(digit: '9'));
     }
 
     /**
      * Tests fromDigit with invalid characters returns null.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testFromDigitInvalid(): void
+    #[Test]
+    public function fromDigitInvalid(): void
     {
-        self::assertNull(RaceIndicator::fromDigit('a'));
-        self::assertNull(RaceIndicator::fromDigit(''));
-        self::assertNull(RaceIndicator::fromDigit('10'));
-        self::assertNull(RaceIndicator::fromDigit('-1'));
+        $this->assertNull(RaceIndicator::fromDigit(digit: 'a'));
+        $this->assertNull(RaceIndicator::fromDigit(digit: ''));
+        $this->assertNull(RaceIndicator::fromDigit(digit: '10'));
+        $this->assertNull(RaceIndicator::fromDigit(digit: '-1'));
     }
 
     /**
      * Tests the description method for all cases.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testDescription(): void
+    #[Test]
+    public function description(): void
     {
-        self::assertSame('White', RaceIndicator::White->description());
-        self::assertSame('Cape Coloured', RaceIndicator::CapeColoured->description());
-        self::assertSame('Malay', RaceIndicator::Malay->description());
-        self::assertSame('Griqua', RaceIndicator::Griqua->description());
-        self::assertSame('Chinese', RaceIndicator::Chinese->description());
-        self::assertSame('Indian', RaceIndicator::Indian->description());
-        self::assertSame('Other Asian', RaceIndicator::OtherAsian->description());
-        self::assertSame('Other Coloured', RaceIndicator::OtherColoured->description());
-        self::assertSame('Unspecified (post-1994)', RaceIndicator::Unspecified->description());
-        self::assertSame('Unknown/Not documented', RaceIndicator::Unknown->description());
+        $this->assertSame('White', RaceIndicator::White->description());
+        $this->assertSame('Cape Coloured', RaceIndicator::CapeColoured->description());
+        $this->assertSame('Malay', RaceIndicator::Malay->description());
+        $this->assertSame('Griqua', RaceIndicator::Griqua->description());
+        $this->assertSame('Chinese', RaceIndicator::Chinese->description());
+        $this->assertSame('Indian', RaceIndicator::Indian->description());
+        $this->assertSame('Other Asian', RaceIndicator::OtherAsian->description());
+        $this->assertSame('Other Coloured', RaceIndicator::OtherColoured->description());
+        $this->assertSame('Unspecified (post-1994)', RaceIndicator::Unspecified->description());
+        $this->assertSame('Unknown/Not documented', RaceIndicator::Unknown->description());
     }
 
     /**
      * Tests isLegacy for legacy indicators (0-7).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testIsLegacyTrue(): void
+    #[Test]
+    public function isLegacyTrue(): void
     {
-        self::assertTrue(RaceIndicator::White->isLegacy());
-        self::assertTrue(RaceIndicator::CapeColoured->isLegacy());
-        self::assertTrue(RaceIndicator::Malay->isLegacy());
-        self::assertTrue(RaceIndicator::Griqua->isLegacy());
-        self::assertTrue(RaceIndicator::Chinese->isLegacy());
-        self::assertTrue(RaceIndicator::Indian->isLegacy());
-        self::assertTrue(RaceIndicator::OtherAsian->isLegacy());
-        self::assertTrue(RaceIndicator::OtherColoured->isLegacy());
+        $this->assertTrue(RaceIndicator::White->isLegacy());
+        $this->assertTrue(RaceIndicator::CapeColoured->isLegacy());
+        $this->assertTrue(RaceIndicator::Malay->isLegacy());
+        $this->assertTrue(RaceIndicator::Griqua->isLegacy());
+        $this->assertTrue(RaceIndicator::Chinese->isLegacy());
+        $this->assertTrue(RaceIndicator::Indian->isLegacy());
+        $this->assertTrue(RaceIndicator::OtherAsian->isLegacy());
+        $this->assertTrue(RaceIndicator::OtherColoured->isLegacy());
     }
 
     /**
      * Tests isLegacy for modern indicators (8-9).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testIsLegacyFalse(): void
+    #[Test]
+    public function isLegacyFalse(): void
     {
-        self::assertFalse(RaceIndicator::Unspecified->isLegacy());
-        self::assertFalse(RaceIndicator::Unknown->isLegacy());
+        $this->assertFalse(RaceIndicator::Unspecified->isLegacy());
+        $this->assertFalse(RaceIndicator::Unknown->isLegacy());
     }
 }

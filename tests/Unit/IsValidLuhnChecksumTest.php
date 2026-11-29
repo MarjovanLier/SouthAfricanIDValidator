@@ -4,194 +4,151 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
-use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use Iterator;
+use MarjovanLier\SouthAfricanIDValidator\Internal\Luhn;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
-use ReflectionException;
-use ReflectionMethod;
+
+use function sprintf;
 
 /**
- * Tests the Luhn checksum validation method in the SouthAfricanIDValidator class.
+ * Tests the Luhn checksum validation.
  */
-#[CoversMethod(SouthAfricanIDValidator::class, 'isValidLuhnChecksum')]
+#[CoversMethod(Luhn::class, 'isValid')]
 final class IsValidLuhnChecksumTest extends TestCase
 {
     /**
      * Provides valid Luhn numbers for testing.
      *
-     * @return array<array<string>>
+     * @return Iterator<int, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function provideValidLuhnNumbers(): array
+    public static function provideValidLuhnNumbers(): Iterator
     {
-        return [
-            ['1234567812345670'],
-            ['26'],
-            ['34'],
-            ['42'],
-            ['59'],
-            ['67'],
-            ['75'],
-            ['83'],
-            ['91'],
-            ['109'],
-            ['117'],
-            ['125'],
-            ['133'],
-            ['141'],
-            ['158'],
-            ['166'],
-            ['174'],
-            ['182'],
-            ['190'],
-        ];
+        yield ['1234567812345670'];
+        yield ['26'];
+        yield ['34'];
+        yield ['42'];
+        yield ['59'];
+        yield ['67'];
+        yield ['75'];
+        yield ['83'];
+        yield ['91'];
+        yield ['109'];
+        yield ['117'];
+        yield ['125'];
+        yield ['133'];
+        yield ['141'];
+        yield ['158'];
+        yield ['166'];
+        yield ['174'];
+        yield ['182'];
+        yield ['190'];
     }
-
 
     /**
      * Provides invalid Luhn numbers for testing.
      *
-     * @return array<array<string>>
+     * @return Iterator<int, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function provideInvalidLuhnNumbers(): array
+    public static function provideInvalidLuhnNumbers(): Iterator
     {
-        return [
-            ['1234567812345678'],
-            ['0a027398714'],
-            ['79927a398714'],
-            ['a123456781234567'],
-            ['123456781234567a'],
-            ['25'],
-            ['1'],
-            ['2'],
-            ['3'],
-            ['4'],
-            ['5'],
-            ['6'],
-            ['7'],
-            ['8'],
-            ['9'],
-            ['10'],
-            ['11'],
-            ['12'],
-            ['13'],
-            ['14'],
-            ['15'],
-            ['16'],
-            ['17'],
-            ['19'],
-            ['20'],
-            ['21'],
-            ['191'],
-            ['192'],
-            ['193'],
-            ['194'],
-            ['195'],
-            ['196'],
-            ['197'],
-            ['198'],
-            ['199'],
-            ['241'],
-            ['242'],
-        ];
+        yield ['1234567812345678'];
+        yield ['0a027398714'];
+        yield ['79927a398714'];
+        yield ['a123456781234567'];
+        yield ['123456781234567a'];
+        yield ['25'];
+        yield ['1'];
+        yield ['2'];
+        yield ['3'];
+        yield ['4'];
+        yield ['5'];
+        yield ['6'];
+        yield ['7'];
+        yield ['8'];
+        yield ['9'];
+        yield ['10'];
+        yield ['11'];
+        yield ['12'];
+        yield ['13'];
+        yield ['14'];
+        yield ['15'];
+        yield ['16'];
+        yield ['17'];
+        yield ['19'];
+        yield ['20'];
+        yield ['21'];
+        yield ['191'];
+        yield ['192'];
+        yield ['193'];
+        yield ['194'];
+        yield ['195'];
+        yield ['196'];
+        yield ['197'];
+        yield ['198'];
+        yield ['199'];
+        yield ['241'];
+        yield ['242'];
     }
-
 
     /**
-     * Provides numbers with their expected Luhn validation outcome and a description for
-     * testing.
+     * Provides numbers that must pass Luhn validation, each with a description.
      *
-     * @return (bool|string)[][]
+     * @return Iterator<int, array{string, string}>
+     *
+     * @psalm-impure
      */
-    public static function provideNumbersWithExpectedOutcome(): array
+    public static function provideDescribedValidNumbers(): Iterator
     {
-        return [
-            [
-                '1234567812345670',
-                true,
-                'Valid Luhn number with even digits',
-            ],
-            // Invalid Luhn numbers
-            [
-                '79927398714',
-                false,
-                'Classic invalid Luhn number',
-            ],
-            [
-                '1234567812345678',
-                false,
-                'Invalid Luhn number with even digits',
-            ],
-            // Edge cases and specific tests
-            [
-                '0',
-                true,
-                'Minimum valid Luhn number',
-            ],
-            [
-                '18',
-                true,
-                'Valid Luhn number, testing edge case',
-            ],
-            [
-                '79927398713',
-                true,
-                'Testing PlusEqual mutation',
-            ],
-            [
-                '091',
-                true,
-                'Testing ExactDoublingToNine mutation',
-            ],
-            // Other specific cases
-            [
-                '123abc',
-                false,
-                'Non-numeric string expected to fail',
-            ],
-            [
-                '4561231231234',
-                false,
-                'Invalid number expected to fail',
-            ],
-        ];
+        yield ['1234567812345670', 'Valid Luhn number with even digits'];
+        // Edge cases and specific tests
+        yield ['0', 'Minimum valid Luhn number'];
+        yield ['18', 'Valid Luhn number, testing edge case'];
+        yield ['79927398713', 'Testing PlusEqual mutation'];
+        yield ['091', 'Testing ExactDoublingToNine mutation'];
     }
 
+    /**
+     * Provides numbers that must fail Luhn validation, each with a description.
+     *
+     * @return Iterator<int, array{string, string}>
+     *
+     * @psalm-impure
+     */
+    public static function provideDescribedInvalidNumbers(): Iterator
+    {
+        // Invalid Luhn numbers
+        yield ['79927398714', 'Classic invalid Luhn number'];
+        yield ['1234567812345678', 'Invalid Luhn number with even digits'];
+        // Other specific cases
+        yield ['123abc', 'Non-numeric string expected to fail'];
+        yield ['4561231231234', 'Invalid number expected to fail'];
+    }
 
     /**
      * Tests the Luhn validation method with valid Luhn numbers.
      *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws ReflectionException
      */
+    #[Test]
     #[DataProvider('provideValidLuhnNumbers')]
-    public function testValidLuhnNumbers(string $number): void
+    public function validLuhnNumbers(string $number): void
     {
-        $result = $this->getPrivateMethod()->invokeArgs(new SouthAfricanIDValidator(), [$number]);
+        $result = Luhn::isValid($number);
 
-        self::assertTrue(
-            $result,
-            \sprintf("Number '%s' must pass Luhn checksum validation as it is a valid Luhn number", $number),
-        );
-    }
-
-    /**
-     * Returns a ReflectionMethod instance of the private method 'isValidLuhnChecksum' in the
-     * SouthAfricanIDValidator class.
-     *
-     * @throws ReflectionException
-     */
-    private function getPrivateMethod(): ReflectionMethod
-    {
-        /**
-         * @noinspection PhpExpressionResultUnusedInspection
-         */
-
-        return (new ReflectionClass(SouthAfricanIDValidator::class))->getMethod('isValidLuhnChecksum');
+        $this->assertTrue($result, sprintf(
+            "Number '%s' must pass Luhn checksum validation as it is a valid Luhn number",
+            $number,
+        ));
     }
 
     /**
@@ -199,16 +156,16 @@ final class IsValidLuhnChecksumTest extends TestCase
      *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws ReflectionException
      */
+    #[Test]
     #[DataProvider('provideInvalidLuhnNumbers')]
-    public function testInvalidLuhnNumbers(string $number): void
+    public function invalidLuhnNumbers(string $number): void
     {
-        $result = $this->getPrivateMethod()->invokeArgs(new SouthAfricanIDValidator(), [$number]);
-        self::assertFalse(
-            $result,
-            \sprintf("Number '%s' must fail Luhn checksum validation as it is an invalid Luhn number", $number),
-        );
+        $result = Luhn::isValid($number);
+        $this->assertFalse($result, sprintf(
+            "Number '%s' must fail Luhn checksum validation as it is an invalid Luhn number",
+            $number,
+        ));
     }
 
     /**
@@ -216,17 +173,17 @@ final class IsValidLuhnChecksumTest extends TestCase
      *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws ReflectionException
      */
+    #[Test]
     #[DataProvider('provideValidLuhnNumbers')]
-    public function testValidLuhnNumbersWithCastIntMutation(string $number): void
+    public function validLuhnNumbersWithCastIntMutation(string $number): void
     {
         // Test to catch CastInt mutation
-        $result = $this->getPrivateMethod()->invokeArgs(new SouthAfricanIDValidator(), [$number]);
-        self::assertTrue(
-            $result,
-            \sprintf("Number '%s' must be valid. Failure may indicate issues with integer casting.", $number),
-        );
+        $result = Luhn::isValid($number);
+        $this->assertTrue($result, sprintf(
+            "Number '%s' must be valid. Failure may indicate issues with integer casting.",
+            $number,
+        ));
     }
 
     /**
@@ -235,33 +192,42 @@ final class IsValidLuhnChecksumTest extends TestCase
      *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws ReflectionException
      */
-    public function testIsValidLuhnChecksumHandlesStringDigitsAsIntegers(): void
+    #[Test]
+    public function stringDigitsAreSummedAsIntegers(): void
     {
         // Utilise a number where not casting to int would fail the Luhn check due to string concatenation instead of arithmetic addition.
         $number = '4111111111111111';
         // A valid Visa credit card number
-        $result = $this->getPrivateMethod()->invokeArgs(new SouthAfricanIDValidator(), [$number]);
-        self::assertTrue($result, 'Failed to handle string digits as integers correctly.');
+        $result = Luhn::isValid($number);
+        $this->assertTrue($result, 'Failed to handle string digits as integers correctly.');
     }
 
     /**
-     * Tests the Luhn validation method with a dataset of numbers and their expected Luhn validation
-     *      outcome.
+     * Tests the Luhn validation method with described numbers that must pass.
      *
      * @throws ExpectationFailedException
      * @throws Exception
-     * @throws ReflectionException
      */
-    #[DataProvider('provideNumbersWithExpectedOutcome')]
-    public function testLuhnNumberValidation(string $number, bool $expectedOutcome, string $description): void
+    #[Test]
+    #[DataProvider('provideDescribedValidNumbers')]
+    public function describedValidNumber(string $number, string $description): void
     {
-        $result = $this->getPrivateMethod()->invokeArgs(new SouthAfricanIDValidator(), [$number]);
-        self::assertSame(
-            $expectedOutcome,
-            $result,
-            \sprintf("Test case '%s' failed. Expected '%s'.", $description, $expectedOutcome ? 'true' : 'false'),
-        );
+        $result = Luhn::isValid($number);
+        $this->assertTrue($result, sprintf("Test case '%s' failed. Expected 'true'.", $description));
+    }
+
+    /**
+     * Tests the Luhn validation method with described numbers that must fail.
+     *
+     * @throws ExpectationFailedException
+     * @throws Exception
+     */
+    #[Test]
+    #[DataProvider('provideDescribedInvalidNumbers')]
+    public function describedInvalidNumber(string $number, string $description): void
+    {
+        $result = Luhn::isValid($number);
+        $this->assertFalse($result, sprintf("Test case '%s' failed. Expected 'false'.", $description));
     }
 }

@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
+
+use function sprintf;
 
 /**
  * Unit tests for the extractCitizenship method in SouthAfricanIDValidator.
@@ -14,81 +18,102 @@ final class ExtractCitizenshipTest extends TestCase
 {
     /**
      * Tests extractCitizenship with South African citizen (0).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithSouthAfricanCitizen(): void
+    #[Test]
+    public function extractCitizenshipForSouthAfrican(): void
     {
         $idNumber = '8001015009087'; // Citizenship digit is 0
 
         $result = SouthAfricanIDValidator::extractCitizenship($idNumber);
 
-        self::assertSame('south_african_citizen', $result, 'Should identify SA citizen');
+        $this->assertSame('south_african_citizen', $result, 'Should identify SA citizen');
     }
 
     /**
      * Tests extractCitizenship with permanent resident (1).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithPermanentResident(): void
+    #[Test]
+    public function extractCitizenshipWithPermanentResident(): void
     {
         $idNumber = '8001015009186'; // Valid 13-digit ID with citizenship digit 1
 
         $result = SouthAfricanIDValidator::extractCitizenship($idNumber);
 
-        self::assertSame('permanent_resident', $result, 'Should identify permanent resident');
+        $this->assertSame('permanent_resident', $result, 'Should identify permanent resident');
     }
 
     /**
      * Tests extractCitizenship with refugee (2).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithRefugee(): void
+    #[Test]
+    public function extractCitizenshipWithRefugee(): void
     {
         $idNumber = '8001015009285'; // Valid 13-digit ID with citizenship digit 2
 
         $result = SouthAfricanIDValidator::extractCitizenship($idNumber);
 
-        self::assertSame('refugee', $result, 'Should identify refugee');
+        $this->assertSame('refugee', $result, 'Should identify refugee');
     }
 
     /**
      * Tests extractCitizenship with invalid citizenship digit.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithInvalidCitizenshipDigit(): void
+    #[Test]
+    public function extractCitizenshipWithInvalidDigit(): void
     {
         // Generate ID with invalid citizenship digit (3)
         $idNumber = '8001015009387';
 
         $result = SouthAfricanIDValidator::extractCitizenship($idNumber);
 
-        self::assertNull($result, 'Should return null for invalid citizenship digit');
+        $this->assertNull($result, 'Should return null for invalid citizenship digit');
     }
 
     /**
      * Tests extractCitizenship with invalid ID length.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithInvalidLength(): void
+    #[Test]
+    public function extractCitizenshipWithInvalidLength(): void
     {
         $idNumber = '123456789'; // Too short
 
         $result = SouthAfricanIDValidator::extractCitizenship($idNumber);
 
-        self::assertNull($result, 'Should return null for invalid length');
+        $this->assertNull($result, 'Should return null for invalid length');
     }
 
     /**
      * Tests extractCitizenship with non-numeric characters.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithNonNumericCharacters(): void
+    #[Test]
+    public function extractCitizenshipWithNonDigits(): void
     {
         $idNumber = '80-01-01 5009-087'; // Valid citizen ID with formatting
 
         $result = SouthAfricanIDValidator::extractCitizenship($idNumber);
 
-        self::assertSame('south_african_citizen', $result, 'Should extract citizenship after sanitisation');
+        $this->assertSame('south_african_citizen', $result, 'Should extract citizenship after sanitisation');
     }
 
     /**
      * Tests extractCitizenship with all valid citizenship values.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractCitizenshipWithAllValidValues(): void
+    #[Test]
+    public function extractCitizenshipWithAllValidValues(): void
     {
         // Use properly generated valid 13-digit IDs with correct citizenship values
         $testCases = [
@@ -99,10 +124,10 @@ final class ExtractCitizenshipTest extends TestCase
 
         foreach ($testCases as $testCase) {
             $result = SouthAfricanIDValidator::extractCitizenship($testCase['id']);
-            self::assertSame(
+            $this->assertSame(
                 $testCase['expected'],
                 $result,
-                \sprintf('Citizenship digit %s should map to %s', $testCase['digit'], $testCase['expected']),
+                sprintf('Citizenship digit %s should map to %s', $testCase['digit'], $testCase['expected']),
             );
         }
     }

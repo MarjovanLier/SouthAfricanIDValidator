@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
-use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\Exception;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
 use PHPUnit\Framework\Attributes\CoversMethod;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Exception;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
+
+use function sprintf;
+use function substr;
 
 /**
  * Tests for Y2K boundary cases and century interpretation.
@@ -22,17 +26,15 @@ final class Y2KBoundaryTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testYear00Interpretation(): void
+    #[Test]
+    public function year00Interpretation(): void
     {
         // Using a known valid ID and checking behaviour with year 00
         // The library should interpret 00 as either 1900 or 2000
         $year00 = '0001015019080'; // Modified from valid ID 0809015019080
 
         $result = SouthAfricanIDValidator::luhnIDValidate($year00);
-        self::assertIsBool(
-            $result,
-            'Year 00 should be handled by the library',
-        );
+        $this->assertIsBool($result, 'Year 00 should be handled by the library');
     }
 
     /**
@@ -41,7 +43,8 @@ final class Y2KBoundaryTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testCenturyBoundariesWithValidIds(): void
+    #[Test]
+    public function centuryBoundariesWithValidIds(): void
     {
         // These are actual valid IDs from the test suite
         $validIds = [
@@ -53,13 +56,14 @@ final class Y2KBoundaryTest extends TestCase
         ];
 
         foreach ($validIds as $validId) {
-            $year = \substr($validId, 0, 2);
+            $year = substr($validId, offset: 0, length: 2);
             $result = SouthAfricanIDValidator::luhnIDValidate($validId);
 
-            self::assertTrue(
-                $result,
-                \sprintf('Valid ID should be accepted regardless of century interpretation: %s (year %s)', $validId, $year),
-            );
+            $this->assertTrue($result, sprintf(
+                'Valid ID should be accepted regardless of century interpretation: %s (year %s)',
+                $validId,
+                $year,
+            ));
         }
     }
 
@@ -69,7 +73,8 @@ final class Y2KBoundaryTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testAmbiguousYearRange(): void
+    #[Test]
+    public function ambiguousYearRange(): void
     {
         // Document how the library handles different year values
         $testCases = [
@@ -81,7 +86,7 @@ final class Y2KBoundaryTest extends TestCase
 
         foreach ($testCases as $id => $description) {
             $result = SouthAfricanIDValidator::luhnIDValidate((string) $id);
-            self::assertTrue($result, \sprintf('%s should be valid: %s', $description, $id));
+            $this->assertTrue($result, sprintf('%s should be valid: %s', $description, $id));
         }
     }
 
@@ -91,7 +96,8 @@ final class Y2KBoundaryTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testDateValidationAcrossCenturies(): void
+    #[Test]
+    public function dateValidationAcrossCenturies(): void
     {
         // The library validates dates for both 19xx and 20xx interpretations
         // Using existing valid IDs to test this behaviour
@@ -99,7 +105,7 @@ final class Y2KBoundaryTest extends TestCase
         // February 29 in year 32 - could be 1932 or 2032
         // 1932 was a leap year, 2032 will be a leap year
         $feb29 = '3202295029085';
-        self::assertTrue(
+        $this->assertTrue(
             SouthAfricanIDValidator::luhnIDValidate($feb29),
             'February 29 in ambiguous year should be validated correctly',
         );
@@ -111,17 +117,15 @@ final class Y2KBoundaryTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testY2KTransitionPeriod(): void
+    #[Test]
+    public function y2KTransitionPeriod(): void
     {
         // Document behaviour for years around 2000
         // Years 95-05 could be particularly ambiguous
 
         // We can only test with valid IDs we have
         $year08 = '0809015019080'; // Clearly 2008
-        self::assertTrue(
-            SouthAfricanIDValidator::luhnIDValidate($year08),
-            'Year 08 (2008) should be valid',
-        );
+        $this->assertTrue(SouthAfricanIDValidator::luhnIDValidate($year08), 'Year 08 (2008) should be valid');
     }
 
     /**
@@ -130,19 +134,20 @@ final class Y2KBoundaryTest extends TestCase
      * @throws ExpectationFailedException
      * @throws Exception
      */
-    public function testExtremeYearValues(): void
+    #[Test]
+    public function extremeYearValues(): void
     {
         // Test with modified versions of valid IDs
         $baseId = '8701105800085';
 
         // Year 99 - could be 1899, 1999, or 2099
-        $year99 = '99' . \substr($baseId, 2);
+        $year99 = '99' . substr($baseId, offset: 2);
         $result = SouthAfricanIDValidator::luhnIDValidate($year99);
-        self::assertNotNull($result, 'Year 99 should be handled');
+        $this->assertNotNull($result, 'Year 99 should be handled');
 
         // Year 00 - could be 1900, 2000, or 2100
-        $year00 = '00' . \substr($baseId, 2);
+        $year00 = '00' . substr($baseId, offset: 2);
         $result = SouthAfricanIDValidator::luhnIDValidate($year00);
-        self::assertNotNull($result, 'Year 00 should be handled');
+        $this->assertNotNull($result, 'Year 00 should be handled');
     }
 }

@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
+use Iterator;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
+
+use function sprintf;
 
 /**
  * Unit tests for the extractGender method in SouthAfricanIDValidator.
@@ -17,14 +22,17 @@ final class ExtractGenderTest extends TestCase
      * Tests extractGender with various female sequence numbers.
      *
      * @param string $sequenceNumber The 4-digit sequence number.
+     *
+     * @throws ExpectationFailedException
      */
+    #[Test]
     #[DataProvider('femaleSequenceProvider')]
-    public function testExtractGenderWithFemaleSequences(string $sequenceNumber): void
+    public function extractGenderWithFemaleSequences(string $sequenceNumber): void
     {
-        $baseId = '800101' . $sequenceNumber . '08';
+        $baseId = "800101{$sequenceNumber}08";
         $sum = 0;
         $double = true;
-        for ($i = 11; $i >= 0; --$i) {
+        for ($i = 11; $i >= 0; $i--) {
             $digit = (int) $baseId[$i];
             if ($double) {
                 $digit *= 2;
@@ -42,21 +50,24 @@ final class ExtractGenderTest extends TestCase
 
         $result = SouthAfricanIDValidator::extractGender($idNumber);
 
-        self::assertSame('female', $result, \sprintf('Sequence %s should indicate female', $sequenceNumber));
+        $this->assertSame('female', $result, sprintf('Sequence %s should indicate female', $sequenceNumber));
     }
 
     /**
      * Tests extractGender with various male sequence numbers.
      *
      * @param string $sequenceNumber The 4-digit sequence number.
+     *
+     * @throws ExpectationFailedException
      */
+    #[Test]
     #[DataProvider('maleSequenceProvider')]
-    public function testExtractGenderWithMaleSequences(string $sequenceNumber): void
+    public function extractGenderWithMaleSequences(string $sequenceNumber): void
     {
-        $baseId = '800101' . $sequenceNumber . '08';
+        $baseId = "800101{$sequenceNumber}08";
         $sum = 0;
         $double = true;
-        for ($i = 11; $i >= 0; --$i) {
+        for ($i = 11; $i >= 0; $i--) {
             $digit = (int) $baseId[$i];
             if ($double) {
                 $digit *= 2;
@@ -74,80 +85,93 @@ final class ExtractGenderTest extends TestCase
 
         $result = SouthAfricanIDValidator::extractGender($idNumber);
 
-        self::assertSame('male', $result, \sprintf('Sequence %s should indicate male', $sequenceNumber));
+        $this->assertSame('male', $result, sprintf('Sequence %s should indicate male', $sequenceNumber));
     }
 
     /**
      * Provides female sequence numbers for testing.
      *
-     * @return string[][]
+     * @return Iterator<int, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function femaleSequenceProvider(): array
+    public static function femaleSequenceProvider(): Iterator
     {
-        return [
-            ['0000'], // Minimum female
-            ['0001'],
-            ['1234'],
-            ['2500'], // Middle
-            ['4998'],
-            ['4999'], // Maximum female
-        ];
+        yield ['0000'];
+        // Minimum female
+        yield ['0001'];
+        yield ['1234'];
+        yield ['2500'];
+        // Middle
+        yield ['4998'];
+        yield ['4999'];
     }
 
     /**
      * Provides male sequence numbers for testing.
      *
-     * @return string[][]
+     * @return Iterator<int, array{string}>
+     *
+     * @psalm-impure
      */
-    public static function maleSequenceProvider(): array
+    public static function maleSequenceProvider(): Iterator
     {
-        return [
-            ['5000'], // Minimum male
-            ['5001'],
-            ['6789'],
-            ['7500'], // Middle
-            ['9998'],
-            ['9999'], // Maximum male
-        ];
+        yield ['5000'];
+        // Minimum male
+        yield ['5001'];
+        yield ['6789'];
+        yield ['7500'];
+        // Middle
+        yield ['9998'];
+        yield ['9999'];
     }
 
     /**
      * Tests extractGender with invalid ID length.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractGenderWithInvalidLength(): void
+    #[Test]
+    public function extractGenderWithInvalidLength(): void
     {
         $idNumber = '123456789'; // Too short
 
         $result = SouthAfricanIDValidator::extractGender($idNumber);
 
-        self::assertNull($result, 'Should return null for invalid length');
+        $this->assertNull($result, 'Should return null for invalid length');
     }
 
     /**
      * Tests extractGender with non-numeric characters.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractGenderWithNonNumericCharacters(): void
+    #[Test]
+    public function extractGenderWithNonNumericCharacters(): void
     {
         $idNumber = '80-01-01 5009-087'; // Valid male ID with formatting
 
         $result = SouthAfricanIDValidator::extractGender($idNumber);
 
-        self::assertSame('male', $result, 'Should extract gender after sanitisation');
+        $this->assertSame('male', $result, 'Should extract gender after sanitisation');
     }
 
     /**
      * Tests extractGender at the boundary (4999/5000).
+     *
+     * @throws ExpectationFailedException
      */
-    public function testExtractGenderAtBoundary(): void
+    #[Test]
+    public function extractGenderAtBoundary(): void
     {
         // Test 4999 (female)
         $femaleId = '8001014999087';
         $result = SouthAfricanIDValidator::extractGender($femaleId);
-        self::assertSame('female', $result, '4999 should be female');
+        $this->assertSame('female', $result, '4999 should be female');
 
         // Test 5000 (male)
         $maleId = '8001015000087';
         $result = SouthAfricanIDValidator::extractGender($maleId);
-        self::assertSame('male', $result, '5000 should be male');
+        $this->assertSame('male', $result, '5000 should be male');
     }
 }

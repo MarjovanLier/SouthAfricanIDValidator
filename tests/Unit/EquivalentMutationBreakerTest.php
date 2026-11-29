@@ -4,9 +4,15 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
+use MarjovanLier\SouthAfricanIDValidator\Internal\IdentityNumber;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionMethod;
+
+use function microtime;
+use function sprintf;
+use function str_repeat;
 
 /**
  * Tests designed to break equivalent mutations by finding edge cases where
@@ -24,11 +30,14 @@ final class EquivalentMutationBreakerTest extends TestCase
      * invalid length strings would be passed to isValidDateFor1800sOr1900s()
      * and isValidDateFor2000s(). These methods would then pass malformed
      * strings to StringManipulation::isValidDate(), which might behave unexpectedly.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testLine138LengthValidationCriticalPath(): void
+    #[Test]
+    public function line138LengthValidationCriticalPath(): void
     {
         // The mutation removes: if (\strlen($date) !== 6) { return false; }
-        // This would cause invalid length strings to reach private methods
+        // This would cause invalid length strings to reach the century date checks
 
         // Strategy: Test strings that would cause StringManipulation issues
         // if passed without proper length validation
@@ -36,8 +45,8 @@ final class EquivalentMutationBreakerTest extends TestCase
         // Case 1: Empty string would become '18' or '20' in StringManipulation
         // StringManipulation::isValidDate('18', 'Ymd') -> false (format mismatch)
         // StringManipulation::isValidDate('20', 'Ymd') -> false (format mismatch)
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate(''),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: ''),
             'Empty string MUST fail length check. If passes, Line 138 mutation escaped!',
         );
 
@@ -45,30 +54,30 @@ final class EquivalentMutationBreakerTest extends TestCase
         // '12345' (5 chars) would become:
         // - '1812345' in 1800s method -> DateTime::createFromFormat('Ymd', '1812345') -> might parse as 1812-34-5?
         // - '2012345' in 2000s method -> DateTime::createFromFormat('Ymd', '2012345') -> might parse as 2012-34-5?
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('12345'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '12345'),
             'Five-char string MUST fail length check. If passes, Line 138 mutation escaped!',
         );
 
         // Case 3: Seven characters that might accidentally parse
         // '1234567' would become '181234567' or '201234567' -> potentially valid but wrong interpretation
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('1234567'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '1234567'),
             'Seven-char string MUST fail length check. If passes, Line 138 mutation escaped!',
         );
 
         // Case 4: The most dangerous case - 4 characters that could become valid
         // '0101' -> '180101' (1801-01-01) or '200101' (2001-01-01) both potentially valid dates
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('0101'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '0101'),
             'CRITICAL: Four-char "0101" MUST fail length check. If passes as valid date, Line 138 mutation definitely escaped!',
         );
 
         // Case 5: Another dangerous 4-char case
         // '1225' -> '181225' (1812-25) invalid month or '201225' (2012-25) invalid month -> should fail
         // BUT: '1212' -> '181212' (1812-12) or '201212' (2012-12) -> valid dates!
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('1212'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '1212'),
             'CRITICAL: Four-char "1212" MUST fail length check. If passes as valid date, Line 138 mutation definitely escaped!',
         );
     }
@@ -79,8 +88,11 @@ final class EquivalentMutationBreakerTest extends TestCase
      * The key insight: If the early return `return true;` is removed from the 1800s check,
      * dates that are valid for 1800s would fall through to 2000s validation.
      * We need dates that are valid for 1800s but invalid for 2000s.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testLine143EarlyReturnRemovalDetection(): void
+    #[Test]
+    public function line143EarlyReturnRemovalDetection(): void
     {
         // The mutation removes: if (self::isValidDateFor1800sOr1900s($date)) { return true; }
         // This would cause valid 1800s dates to also be checked against 2000s validation
@@ -118,10 +130,10 @@ final class EquivalentMutationBreakerTest extends TestCase
         ];
 
         foreach ($validHistoricalDates as $validHistoricalDate) {
-            self::assertTrue(
+            $this->assertTrue(
                 SouthAfricanIDValidator::isValidIDDate($validHistoricalDate),
-                \sprintf('Date %s MUST be valid via 1800s path. ', $validHistoricalDate)
-                . "If fails, Line 143 early return may have been bypassed and date rejected by 2000s validation!",
+                "Date {$validHistoricalDate} MUST be valid via 1800s path. "
+                . 'If fails, Line 143 early return may have been bypassed and date rejected by 2000s validation!',
             );
         }
 
@@ -132,8 +144,8 @@ final class EquivalentMutationBreakerTest extends TestCase
         // This is very unlikely since both are just format validations
 
         // Alternative strategy: At least verify the expected valid dates work
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate('880101'),
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '880101'),
             'MUTATION INDICATOR: 880101 should be valid. Test ensures 1800s path is working.',
         );
     }
@@ -144,50 +156,51 @@ final class EquivalentMutationBreakerTest extends TestCase
      * This is the most challenging mutation because both code paths produce
      * identical results for all inputs. However, we can try to detect performance
      * differences or create edge cases.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testLine168SanitizerOptimizationRemovalDetection(): void
+    #[Test]
+    public function line168SanitiserOptimisationRemoval(): void
     {
         // The mutation removes: if (\ctype_digit($number)) { return $number; }
-        // This would force all inputs through the preg_replace path
+        // This would force all inputs through the byte-by-byte filter loop
 
         // Strategy 1: Performance detection (may be unreliable in unit tests)
-        $reflectionMethod = new ReflectionMethod(SouthAfricanIDValidator::class, 'sanitiseNumber');
-
         // Test with a very large all-digit string
-        $largeDigitString = \str_repeat('1234567890', 10000); // 100,000 characters
+        $largeDigitString = str_repeat(string: '1234567890', times: 10_000); // 100,000 characters
 
-        $startTime = \microtime(true);
-        $result = $reflectionMethod->invoke(null, $largeDigitString);
-        $endTime = \microtime(true);
+        $startTime = microtime(as_float: true);
+        $result = IdentityNumber::sanitise($largeDigitString);
+        $endTime = microtime(as_float: true);
         $executionTime = $endTime - $startTime;
 
-        self::assertSame($largeDigitString, $result, 'Large string should be unchanged');
+        $this->assertSame($largeDigitString, $result, 'Large string should be unchanged');
 
-        // If the optimization is bypassed, regex processing might be noticeably slower
+        // If the optimisation is bypassed, the byte-by-byte filter might be noticeably slower
         // This is heuristic and may not be reliable across different systems
-        self::assertLessThan(
-            1.0, // 1 second threshold
+        $this->assertLessThan(
+            1.0,
+            // 1 second threshold
             $executionTime,
-            \sprintf('PERFORMANCE INDICATOR: Execution took %ss. ', $executionTime)
-            . "If significantly slow, Line 168 optimization may have been bypassed. "
-            . "Note: This may vary by system performance.",
+            "PERFORMANCE INDICATOR: Execution took {$executionTime}s. "
+            . 'If significantly slow, Line 168 optimization may have been bypassed. '
+            . 'Note: This may vary by system performance.',
         );
 
         // Strategy 2: Edge case testing
-        // Test boundary conditions where ctype_digit might behave differently than regex
+        // Test boundary conditions where ctype_digit might behave differently from the byte filter
         $edgeCases = [
-            '', // Empty string: ctype_digit('') = false, preg_replace returns ''
+            '', // Empty string: ctype_digit('') = false, the byte filter returns ''
             '0', // Single zero
             '00000000000000000000000000000', // Many zeros
         ];
 
         foreach ($edgeCases as $edgeCase) {
-            /** @var string $result */
-            $result = $reflectionMethod->invoke(null, $edgeCase);
-            self::assertSame(
+            $result = IdentityNumber::sanitise($edgeCase);
+            $this->assertSame(
                 $edgeCase,
                 $result,
-                \sprintf("Edge case '%s' should be handled identically by both paths", $edgeCase),
+                sprintf("Edge case '%s' should be handled identically by both paths", $edgeCase),
             );
         }
 
@@ -196,38 +209,39 @@ final class EquivalentMutationBreakerTest extends TestCase
         $allDigitInputs = ['123', '456789', '0000', '1234567890123'];
 
         foreach ($allDigitInputs as $allDigitInput) {
-            /** @var string $result */
-            $result = $reflectionMethod->invoke(null, $allDigitInput);
-            self::assertSame(
+            $result = IdentityNumber::sanitise($allDigitInput);
+            $this->assertSame(
                 $allDigitInput,
                 $result,
-                \sprintf("All-digit input '%s' MUST be returned unchanged. ", $allDigitInput)
-                . "Any modification suggests unexpected behaviour from Line 168 mutation.",
+                "All-digit input '{$allDigitInput}' MUST be returned unchanged. "
+                . 'Any modification suggests unexpected behaviour from Line 168 mutation.',
             );
         }
     }
 
     /**
      * Meta-test: Verify our understanding of the mutations by testing known behaviours.
+     *
+     * @throws ExpectationFailedException
      */
-    public function testMutationBehaviourVerification(): void
+    #[Test]
+    public function mutationBehaviourVerification(): void
     {
         // Verify that valid 6-character dates work (baseline test)
-        self::assertTrue(
-            SouthAfricanIDValidator::isValidIDDate('880101'),
+        $this->assertTrue(
+            SouthAfricanIDValidator::isValidIDDate(date: '880101'),
             'Baseline: Valid 6-char date should work',
         );
 
         // Verify that invalid length dates fail (this should kill Line 138 mutation)
-        self::assertFalse(
-            SouthAfricanIDValidator::isValidIDDate('12345'),
+        $this->assertFalse(
+            SouthAfricanIDValidator::isValidIDDate(date: '12345'),
             'Baseline: Invalid length should fail',
         );
 
         // Verify sanitiser works for clean input (baseline for Line 168)
-        $reflectionMethod = new ReflectionMethod(SouthAfricanIDValidator::class, 'sanitiseNumber');
-        $result = $reflectionMethod->invoke(null, '123456');
-        self::assertSame('123456', $result, 'Baseline: Clean digits should remain unchanged');
+        $result = IdentityNumber::sanitise('123456');
+        $this->assertSame('123456', $result, 'Baseline: Clean digits should remain unchanged');
 
         // If these baseline tests pass but mutations still escape,
         // the mutations might be truly equivalent (no behavioural difference)

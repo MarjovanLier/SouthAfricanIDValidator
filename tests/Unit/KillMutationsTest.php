@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace MarjovanLier\SouthAfricanIDValidator\Tests\Unit;
 
+use MarjovanLier\SouthAfricanIDValidator\Internal\Luhn;
 use MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\ExpectationFailedException;
 use PHPUnit\Framework\TestCase;
-use ReflectionClass;
-use ReflectionException;
+
+use function sprintf;
 
 /**
  * Tests crafted to kill specific mutations in the Luhn checksum implementation.
@@ -20,9 +23,9 @@ use ReflectionException;
  *    - Ensures the checksum uses addition and not subtraction.
  *
  * Uses real South African ID numbers where arithmetic differences are observable.
- *
- * @covers \MarjovanLier\SouthAfricanIDValidator\SouthAfricanIDValidator
  */
+#[CoversClass(SouthAfricanIDValidator::class)]
+#[CoversClass(Luhn::class)]
 final class KillMutationsTest extends TestCase
 {
     /**
@@ -33,7 +36,8 @@ final class KillMutationsTest extends TestCase
      *
      * @throws ExpectationFailedException
      */
-    public function testLuhnUsesAdditionNotSubtractionOnValidSouthAfricanIds(): void
+    #[Test]
+    public function luhnUsesAdditionNotSubtraction(): void
     {
         $validIds = [
             // Well-formed, known-valid SA IDs used throughout the suite
@@ -45,23 +49,18 @@ final class KillMutationsTest extends TestCase
         ];
 
         foreach ($validIds as $validId) {
-            self::assertTrue(
+            $this->assertTrue(
                 SouthAfricanIDValidator::luhnIDValidate($validId),
-                \sprintf(
+                sprintf(
                     'Valid SA ID %s should pass Luhn with addition; subtraction mutation would break it.',
                     $validId,
                 ),
             );
         }
 
-        // Also assert a minimal Luhn-positive case directly via the private method
+        // Also assert a minimal Luhn-positive case directly on the checksum
         // to make the arithmetic direction unmistakable for the mutator.
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidLuhnChecksum');
-        self::assertTrue(
-            $reflectionMethod->invoke(null, '26'),
-            "Minimal Luhn '26' must be valid using addition, not subtraction.",
-        );
+        $this->assertTrue(Luhn::isValid('26'), "Minimal Luhn '26' must be valid using addition, not subtraction.");
     }
 
     /**
@@ -73,13 +72,14 @@ final class KillMutationsTest extends TestCase
      *
      * @throws ExpectationFailedException
      */
-    public function testChecksumDigitProcessingRequiresIntCastDuringConversion(): void
+    #[Test]
+    public function conversionChecksumUsesIntegerDigits(): void
     {
         // Valid legacy ID (race indicator 0) with known modern conversion outcome
         $legacyId = '8001015009004';
-        $converted = SouthAfricanIDValidator::convertLegacyToModern($legacyId, 8);
+        $converted = SouthAfricanIDValidator::convertLegacyToModern($legacyId, modernIndicator: 8);
 
-        self::assertSame(
+        $this->assertSame(
             '8001015009087',
             $converted,
             'Conversion must compute checksum arithmetically using integer digits.',
@@ -89,21 +89,17 @@ final class KillMutationsTest extends TestCase
     /**
      * Reinforces that the Luhn checksum treats string digits as integers using a real SA ID.
      *
-     * This directly calls the private checksum method via reflection to focus on the
-     * digit-casting path in the core loop.
+     * This calls the checksum directly to focus on the digit-casting path in the core loop.
      *
-     * @throws ReflectionException
      * @throws ExpectationFailedException
      */
-    public function testIsValidLuhnChecksumTreatsDigitsAsIntegersWithRealId(): void
+    #[Test]
+    public function luhnTreatsDigitsAsIntegersForRealId(): void
     {
         $idNumber = '8001015009087';
 
-        $reflectionClass = new ReflectionClass(SouthAfricanIDValidator::class);
-        $reflectionMethod = $reflectionClass->getMethod('isValidLuhnChecksum');
-
-        self::assertTrue(
-            $reflectionMethod->invoke(null, $idNumber),
+        $this->assertTrue(
+            Luhn::isValid($idNumber),
             'Digits must be treated as integers in checksum calculation for real IDs.',
         );
     }
