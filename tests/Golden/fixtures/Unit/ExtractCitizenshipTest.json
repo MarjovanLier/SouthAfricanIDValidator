@@ -1,0 +1,123 @@
+[
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipForSouthAfrican",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": "south_african_citizen"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithPermanentResident",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009186"
+                ],
+                "result": "permanent_resident"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithRefugee",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009285"
+                ],
+                "result": "refugee"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithInvalidDigit",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009387"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithInvalidLength",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "123456789"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithNonDigits",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "80-01-01 5009-087"
+                ],
+                "result": "south_african_citizen"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractCitizenshipTest",
+        "test": "extractCitizenshipWithAllValidValues",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": "south_african_citizen"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009186"
+                ],
+                "result": "permanent_resident"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractCitizenship",
+                "arguments": [
+                    "8001015009285"
+                ],
+                "result": "refugee"
+            }
+        ]
+    }
+]

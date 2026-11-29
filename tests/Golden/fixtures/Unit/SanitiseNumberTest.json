@@ -1,0 +1,119 @@
+[
+    {
+        "testClass": "Unit\\SanitiseNumberTest",
+        "test": "sanitiseNumber",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "123-456"
+                ],
+                "result": "123456"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "abc123"
+                ],
+                "result": "123"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "123456"
+                ],
+                "result": "123456"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\SanitiseNumberTest",
+        "test": "sanitiseInvisibleUnicodeCharacters",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "8701\u200b105\u200c800\u200d085"
+                ],
+                "result": "8701105800085"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "8701\u202a105\u202b800085"
+                ],
+                "result": "8701105800085"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "870110\u03015800085"
+                ],
+                "result": "8701105800085"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "\u200b\u200c\u200d"
+                ],
+                "result": ""
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\SanitiseNumberTest",
+        "test": "sanitiseNumberAllNoise",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "!!!"
+                ],
+                "result": ""
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "ABCDEF"
+                ],
+                "result": ""
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "---***"
+                ],
+                "result": ""
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    "   "
+                ],
+                "result": ""
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\IdentityNumber",
+                "method": "sanitise",
+                "arguments": [
+                    ""
+                ],
+                "result": ""
+            }
+        ]
+    }
+]

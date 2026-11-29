@@ -1,0 +1,212 @@
+[
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009004"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009012"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009020"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009038"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009046"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009053"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 6,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009061"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithLegacyIndicators",
+        "dataSet": 7,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009079"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithModernIndicators",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithModernIndicators",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "8001015009095"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithInvalidLength",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "123456789"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithNonNumericCharactersLegacy",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "80-01-01 5009-004"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithNonNumericCharactersModern",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    "80-01-01 5009-087"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsLegacyIDTest",
+        "test": "isLegacyIdWithEmptyString",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isLegacyID",
+                "arguments": [
+                    ""
+                ],
+                "result": false
+            }
+        ]
+    }
+]

@@ -1,0 +1,1277 @@
+[
+    {
+        "testClass": "Unit\\DTO\\IDValidationResultHelperTest",
+        "test": "isSouthAfricanCitizen",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isSouthAfricanCitizen",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "PermanentResident",
+                        "value": "permanent_resident"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "PermanentResident",
+                            "value": "permanent_resident"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isSouthAfricanCitizen",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "PermanentResident",
+                            "value": "permanent_resident"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "invalid",
+                "arguments": [],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isSouthAfricanCitizen",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\IDValidationResultHelperTest",
+        "test": "isMale",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isMale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Female",
+                        "value": "female"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isMale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "invalid",
+                "arguments": [],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isMale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\IDValidationResultHelperTest",
+        "test": "isFemale",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Female",
+                        "value": "female"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isFemale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isFemale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "invalid",
+                "arguments": [],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isFemale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": null,
+                        "gender": null,
+                        "citizenship": null,
+                        "raceIndicator": null
+                    }
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\IDValidationResultHelperTest",
+        "test": "isSouthAfricanCitizenWithRefugee",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    true,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "Refugee",
+                        "value": "refugee"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "Refugee",
+                            "value": "refugee"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isSouthAfricanCitizen",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": true,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "Refugee",
+                            "value": "refugee"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\IDValidationResultHelperTest",
+        "test": "genderHelpersRequireValidTrue",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    false,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isMale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isFemale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    false,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Female",
+                        "value": "female"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isFemale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isMale",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Female",
+                            "value": "female"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\DTO\\IDValidationResultHelperTest",
+        "test": "isSouthAfricanCitizenRequiresValidTrue",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                "method": "__construct",
+                "arguments": [
+                    "80",
+                    "01",
+                    "15"
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                    "properties": {
+                        "year": "80",
+                        "month": "01",
+                        "day": "15"
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "__construct",
+                "arguments": [
+                    false,
+                    {
+                        "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                        "properties": {
+                            "year": "80",
+                            "month": "01",
+                            "day": "15"
+                        }
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                        "case": "Male",
+                        "value": "male"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                        "case": "SouthAfricanCitizen",
+                        "value": "south_african_citizen"
+                    },
+                    {
+                        "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                        "case": "Unspecified",
+                        "value": "unspecified"
+                    }
+                ],
+                "result": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                "method": "isSouthAfricanCitizen",
+                "target": {
+                    "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\IDValidationResult",
+                    "properties": {
+                        "isLegacy": false,
+                        "valid": false,
+                        "dateComponents": {
+                            "object": "MarjovanLier\\SouthAfricanIDValidator\\DTO\\DateComponents",
+                            "properties": {
+                                "year": "80",
+                                "month": "01",
+                                "day": "15"
+                            }
+                        },
+                        "gender": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                            "case": "Male",
+                            "value": "male"
+                        },
+                        "citizenship": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Citizenship",
+                            "case": "SouthAfricanCitizen",
+                            "value": "south_african_citizen"
+                        },
+                        "raceIndicator": {
+                            "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                            "case": "Unspecified",
+                            "value": "unspecified"
+                        }
+                    }
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    }
+]

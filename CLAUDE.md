@@ -71,6 +71,7 @@ composer test:composer-validate # Composer validation
 - Assertions use `$this->assertX()`; PHPUnit calls take positional arguments (`@no-named-arguments`)
 - Edge cases: historical dates (1800s), boundary conditions, invalid inputs
 - Dedicated mutation killer tests for hard-to-kill mutants
+- `tests/Golden/fixtures/` holds one JSON golden file per class in `tests/Unit` and `tests/Feature`, for a later port to Rust: every library call each test and data set makes, with its result. `GoldenFileTest` replays them and fails when a test or data set has no case, so add or change the golden case in the same change as the test. The format is in the `GoldenFileTest` and `GoldenEncoder` docblocks
 
 ## CI/CD
 

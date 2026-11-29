@@ -1,0 +1,258 @@
+[
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithValidId",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "80"
+                        },
+                        {
+                            "key": "month",
+                            "value": "01"
+                        },
+                        {
+                            "key": "day",
+                            "value": "01"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithVariousDates",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "9912315009089"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "99"
+                        },
+                        {
+                            "key": "month",
+                            "value": "12"
+                        },
+                        {
+                            "key": "day",
+                            "value": "31"
+                        }
+                    ]
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "0002295009084"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "00"
+                        },
+                        {
+                            "key": "month",
+                            "value": "02"
+                        },
+                        {
+                            "key": "day",
+                            "value": "29"
+                        }
+                    ]
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "5006155009086"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "50"
+                        },
+                        {
+                            "key": "month",
+                            "value": "06"
+                        },
+                        {
+                            "key": "day",
+                            "value": "15"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithInvalidDate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "8001325009089"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithInvalidMonth",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "8013015009081"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithInvalidLeapDay",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "0102295009088"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithValidLeapDay",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "0002295009084"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "00"
+                        },
+                        {
+                            "key": "month",
+                            "value": "02"
+                        },
+                        {
+                            "key": "day",
+                            "value": "29"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithInvalidLength",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "800101"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsWithNonDigits",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "80-01-01 5009-087"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "80"
+                        },
+                        {
+                            "key": "month",
+                            "value": "01"
+                        },
+                        {
+                            "key": "day",
+                            "value": "01"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractDateComponentsTest",
+        "test": "extractDateComponentsKeepsLeadingZeros",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractDateComponents",
+                "arguments": [
+                    "0501055009088"
+                ],
+                "result": {
+                    "map": [
+                        {
+                            "key": "year",
+                            "value": "05"
+                        },
+                        {
+                            "key": "month",
+                            "value": "01"
+                        },
+                        {
+                            "key": "day",
+                            "value": "05"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+]

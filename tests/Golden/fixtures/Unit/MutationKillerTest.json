@@ -1,0 +1,267 @@
+[
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "strictLengthComparisonForThirteenChars",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8801235111088"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "880123511108"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "88012351110888"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "strictLengthComparisonForSixCharDate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "6"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "06"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "006"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "0006"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "00006"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "850101"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "0000006"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "123456"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "dateConcatenationForEighteenHundreds",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "850315"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "dateConcatenationForNineteenHundreds",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "800229"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "logicalOrCannotBeMutatedToAnd",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "000229"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "040229"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "960229"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "moduloStrictComparison",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111088"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111081"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111082"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111083"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111084"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111085"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111086"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111087"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8801235111089"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\MutationKillerTest",
+        "test": "completeIDValidationWithEdgeCases",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8801235111088"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "ABCDEFGHIJKLM"
+                ],
+                "result": false
+            }
+        ]
+    }
+]

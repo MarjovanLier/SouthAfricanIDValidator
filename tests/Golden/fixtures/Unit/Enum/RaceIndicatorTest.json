@@ -1,0 +1,533 @@
+[
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "enumValues",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "White",
+                    "value": "white"
+                },
+                "arguments": [],
+                "result": "white"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "CapeColoured",
+                    "value": "cape_coloured"
+                },
+                "arguments": [],
+                "result": "cape_coloured"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Malay",
+                    "value": "malay"
+                },
+                "arguments": [],
+                "result": "malay"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Griqua",
+                    "value": "griqua"
+                },
+                "arguments": [],
+                "result": "griqua"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Chinese",
+                    "value": "chinese"
+                },
+                "arguments": [],
+                "result": "chinese"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Indian",
+                    "value": "indian"
+                },
+                "arguments": [],
+                "result": "indian"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherAsian",
+                    "value": "other_asian"
+                },
+                "arguments": [],
+                "result": "other_asian"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherColoured",
+                    "value": "other_coloured"
+                },
+                "arguments": [],
+                "result": "other_coloured"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unspecified",
+                    "value": "unspecified"
+                },
+                "arguments": [],
+                "result": "unspecified"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unknown",
+                    "value": "unknown"
+                },
+                "arguments": [],
+                "result": "unknown"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "fromDigitLegacy",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "0"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "White",
+                    "value": "white"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "1"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "CapeColoured",
+                    "value": "cape_coloured"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "2"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Malay",
+                    "value": "malay"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "3"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Griqua",
+                    "value": "griqua"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "4"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Chinese",
+                    "value": "chinese"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "5"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Indian",
+                    "value": "indian"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "6"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherAsian",
+                    "value": "other_asian"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "7"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherColoured",
+                    "value": "other_coloured"
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "fromDigitModern",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "8"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unspecified",
+                    "value": "unspecified"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "9"
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unknown",
+                    "value": "unknown"
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "fromDigitInvalid",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "a"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    ""
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "10"
+                ],
+                "result": null
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "fromDigit",
+                "arguments": [
+                    "-1"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "description",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "White",
+                    "value": "white"
+                },
+                "arguments": [],
+                "result": "White"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "CapeColoured",
+                    "value": "cape_coloured"
+                },
+                "arguments": [],
+                "result": "Cape Coloured"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Malay",
+                    "value": "malay"
+                },
+                "arguments": [],
+                "result": "Malay"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Griqua",
+                    "value": "griqua"
+                },
+                "arguments": [],
+                "result": "Griqua"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Chinese",
+                    "value": "chinese"
+                },
+                "arguments": [],
+                "result": "Chinese"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Indian",
+                    "value": "indian"
+                },
+                "arguments": [],
+                "result": "Indian"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherAsian",
+                    "value": "other_asian"
+                },
+                "arguments": [],
+                "result": "Other Asian"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherColoured",
+                    "value": "other_coloured"
+                },
+                "arguments": [],
+                "result": "Other Coloured"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unspecified",
+                    "value": "unspecified"
+                },
+                "arguments": [],
+                "result": "Unspecified (post-1994)"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "description",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unknown",
+                    "value": "unknown"
+                },
+                "arguments": [],
+                "result": "Unknown/Not documented"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "isLegacyTrue",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "White",
+                    "value": "white"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "CapeColoured",
+                    "value": "cape_coloured"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Malay",
+                    "value": "malay"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Griqua",
+                    "value": "griqua"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Chinese",
+                    "value": "chinese"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Indian",
+                    "value": "indian"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherAsian",
+                    "value": "other_asian"
+                },
+                "arguments": [],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "OtherColoured",
+                    "value": "other_coloured"
+                },
+                "arguments": [],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\RaceIndicatorTest",
+        "test": "isLegacyFalse",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unspecified",
+                    "value": "unspecified"
+                },
+                "arguments": [],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                "method": "isLegacy",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\RaceIndicator",
+                    "case": "Unknown",
+                    "value": "unknown"
+                },
+                "arguments": [],
+                "result": false
+            }
+        ]
+    }
+]

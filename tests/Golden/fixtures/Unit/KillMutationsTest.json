@@ -1,0 +1,80 @@
+[
+    {
+        "testClass": "Unit\\KillMutationsTest",
+        "test": "luhnUsesAdditionNotSubtraction",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8801235111088"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "9912310001083"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0001010000089"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "26"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\KillMutationsTest",
+        "test": "conversionChecksumUsesIntegerDigits",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "convertLegacyToModern",
+                "arguments": [
+                    "8001015009004",
+                    8
+                ],
+                "result": "8001015009087"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\KillMutationsTest",
+        "test": "luhnTreatsDigitsAsIntegersForRealId",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            }
+        ]
+    }
+]

@@ -1,0 +1,607 @@
+[
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "January max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950131"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "February max day 28 (non-leap)",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950228"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "March max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950331"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "April max day 30",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950430"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "May max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950531"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "June max day 30",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950630"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "July max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950731"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "August max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950831"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "September max day 30",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950930"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "October max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951031"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "November max day 30",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951130"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "validMaxDayPerMonth",
+        "dataSet": "December max day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951231"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "January day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950132"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "February day 30 (non-leap)",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950230"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "March day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950332"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "April day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950431"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "May day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950532"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "June day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950631"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "July day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950732"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "August day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950832"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "September day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950931"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "October day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951032"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "November day 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951131"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidDayExceedsMonth",
+        "dataSet": "December day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951232"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "invalidMonthBoundaries",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950001"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951301"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "959901"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "dayBoundaries",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950100"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950101"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950201"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950301"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950401"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950501"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950601"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950701"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950801"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950901"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951001"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951101"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951201"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\DateBoundaryValidationTest",
+        "test": "firstOfMonthAcrossAllMonths",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950101"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950201"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950301"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950401"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950501"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950601"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950701"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950801"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "950901"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951001"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951101"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "951201"
+                ],
+                "result": true
+            }
+        ]
+    }
+]

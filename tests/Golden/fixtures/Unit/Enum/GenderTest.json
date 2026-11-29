@@ -1,0 +1,148 @@
+[
+    {
+        "testClass": "Unit\\Enum\\GenderTest",
+        "test": "enumValues",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Female",
+                    "value": "female"
+                },
+                "arguments": [],
+                "result": "female"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "property": "value",
+                "target": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Male",
+                    "value": "male"
+                },
+                "arguments": [],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\GenderTest",
+        "test": "fromSequenceNumberFemale",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    0
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Female",
+                    "value": "female"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    2500
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Female",
+                    "value": "female"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    4999
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Female",
+                    "value": "female"
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\GenderTest",
+        "test": "fromSequenceNumberMale",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    5000
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Male",
+                    "value": "male"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    7500
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Male",
+                    "value": "male"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    9999
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Male",
+                    "value": "male"
+                }
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\Enum\\GenderTest",
+        "test": "fromSequenceNumberBoundary",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    4999
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Female",
+                    "value": "female"
+                }
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                "method": "fromSequenceNumber",
+                "arguments": [
+                    5000
+                ],
+                "result": {
+                    "enum": "MarjovanLier\\SouthAfricanIDValidator\\Enum\\Gender",
+                    "case": "Male",
+                    "value": "male"
+                }
+            }
+        ]
+    }
+]

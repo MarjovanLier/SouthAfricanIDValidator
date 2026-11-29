@@ -1,0 +1,317 @@
+[
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "validIdNumbers",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701105800085"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "validIdNumbers",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "3202295029085"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "validIdNumbers",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "4806010046080"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "validIdNumbers",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "3206015052087"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "validIdNumbers",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0809015019080"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidIdNumbers",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "1234567890129"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidIdNumbers",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "9876543210186"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000380"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000480"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000580"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000680"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000780"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000880"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 6,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000980"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 7,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000380"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 8,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000480"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 9,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000580"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 10,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000680"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 11,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000780"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 12,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000880"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\LuhnIDValidateTest",
+        "test": "invalidFormatIdNumbers",
+        "dataSet": 13,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000000000980"
+                ],
+                "result": null
+            }
+        ]
+    }
+]

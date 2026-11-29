@@ -1,0 +1,336 @@
+[
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "month 00",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8700015800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "month 13",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8713015800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "month 20",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8720015800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "month 99",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8799015800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "day 00",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701005800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "day 32",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701325800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "day 40",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701405800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "day 99",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701995800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "April 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8704315800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "June 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8706315800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "September 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8709315800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "November 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8711315800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "February 30",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8702305800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "invalidDates",
+        "dataSet": "February 31",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8702315800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "validDateEdgeCases",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701105800085"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "3202295029085"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "4806010046080"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "3206015052087"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0809015019080"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "allZeroDate",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "0000005800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "boundaryMonths",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701105800085"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8713105800085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\InvalidDateTest",
+        "test": "specificInvalidPatterns",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "9913315800085"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8732105800085"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8700105800085"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8701005800085"
+                ],
+                "result": false
+            }
+        ]
+    }
+]

@@ -1,0 +1,319 @@
+[
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 0",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "26010150000086"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 1",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "25010150000088"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 2",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "24010150000081"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 3",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "23010150000083"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 4",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "22010150000085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 5",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "21010150000087"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 6",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "20010150000089"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 7",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "19010150000081"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 8",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "18010150000083"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 9",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "17010150000085"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 10",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "16010150000087"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 11",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "15010150000089"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 12",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "14010150000082"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 13",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "13010150000084"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 14",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "12010150000086"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 15",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "11010150000088"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 16",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "10010150000080"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "minorDataProtection",
+        "dataSet": "age 17",
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "09010150000082"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Feature\\ComplianceValidationGeneratedIdTest",
+        "test": "rightToErasure",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8001015009087"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8501015009083"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "8501015009086"
+                ],
+                "result": true
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "9001015009088"
+                ],
+                "result": false
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "luhnIDValidate",
+                "arguments": [
+                    "9001015009086"
+                ],
+                "result": true
+            }
+        ]
+    }
+]

@@ -1,0 +1,235 @@
+[
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFemaleSequences",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001010000081"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFemaleSequences",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001010001089"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFemaleSequences",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001011234085"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFemaleSequences",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001012500088"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFemaleSequences",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001014998082"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithFemaleSequences",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001014999080"
+                ],
+                "result": "female"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithMaleSequences",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001015000086"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithMaleSequences",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001015001084"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithMaleSequences",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001016789083"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithMaleSequences",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001017500083"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithMaleSequences",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001019998087"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithMaleSequences",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001019999085"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithInvalidLength",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "123456789"
+                ],
+                "result": null
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderWithNonNumericCharacters",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "80-01-01 5009-087"
+                ],
+                "result": "male"
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\ExtractGenderTest",
+        "test": "extractGenderAtBoundary",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001014999087"
+                ],
+                "result": "female"
+            },
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "extractGender",
+                "arguments": [
+                    "8001015000087"
+                ],
+                "result": "male"
+            }
+        ]
+    }
+]

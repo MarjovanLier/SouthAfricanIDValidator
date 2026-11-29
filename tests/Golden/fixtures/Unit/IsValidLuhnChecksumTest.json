@@ -1,0 +1,1277 @@
+[
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "1234567812345670"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "26"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "34"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "42"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "59"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "67"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 6,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "75"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 7,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "83"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 8,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "91"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 9,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "109"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 10,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "117"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 11,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "125"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 12,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "133"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 13,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "141"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 14,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "158"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 15,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "166"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 16,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "174"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 17,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "182"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbers",
+        "dataSet": 18,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "190"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "1234567812345678"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "0a027398714"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "79927a398714"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "a123456781234567"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "123456781234567a"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "25"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 6,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "1"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 7,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "2"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 8,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "3"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 9,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "4"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 10,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "5"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 11,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "6"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 12,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "7"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 13,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "8"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 14,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "9"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 15,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "10"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 16,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "11"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 17,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "12"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 18,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "13"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 19,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "14"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 20,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "15"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 21,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "16"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 22,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "17"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 23,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "19"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 24,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "20"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 25,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "21"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 26,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "191"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 27,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "192"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 28,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "193"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 29,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "194"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 30,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "195"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 31,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "196"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 32,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "197"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 33,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "198"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 34,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "199"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 35,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "241"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "invalidLuhnNumbers",
+        "dataSet": 36,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "242"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "1234567812345670"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "26"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "34"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "42"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "59"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "67"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 6,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "75"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 7,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "83"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 8,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "91"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 9,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "109"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 10,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "117"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 11,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "125"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 12,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "133"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 13,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "141"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 14,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "158"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 15,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "166"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 16,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "174"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 17,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "182"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "validLuhnNumbersWithCastIntMutation",
+        "dataSet": 18,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "190"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "stringDigitsAreSummedAsIntegers",
+        "dataSet": null,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "4111111111111111"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedValidNumber",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "1234567812345670"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedValidNumber",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "0"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedValidNumber",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "18"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedValidNumber",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "79927398713"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedValidNumber",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "091"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedInvalidNumber",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "79927398714"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedInvalidNumber",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "1234567812345678"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedInvalidNumber",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "123abc"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidLuhnChecksumTest",
+        "test": "describedInvalidNumber",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\Internal\\Luhn",
+                "method": "isValid",
+                "arguments": [
+                    "4561231231234"
+                ],
+                "result": false
+            }
+        ]
+    }
+]

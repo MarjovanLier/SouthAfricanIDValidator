@@ -1,0 +1,257 @@
+[
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "validIdDates",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "880101"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "validIdDates",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "990101"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "validIdDates",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "000229"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "validIdDates",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "010101"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "validIdDates",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "181229"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "validIdDates",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "200229"
+                ],
+                "result": true
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 0,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "870230"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 1,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "990230"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 2,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "000230"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 3,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "010299"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 4,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "01013"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 5,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "0110111"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 6,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "170229"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 7,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "180229"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 8,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "190229"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 9,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "87023a"
+                ],
+                "result": false
+            }
+        ]
+    },
+    {
+        "testClass": "Unit\\IsValidIDDateTest",
+        "test": "invalidIdDates",
+        "dataSet": 10,
+        "calls": [
+            {
+                "class": "MarjovanLier\\SouthAfricanIDValidator\\SouthAfricanIDValidator",
+                "method": "isValidIDDate",
+                "arguments": [
+                    "a80101"
+                ],
+                "result": false
+            }
+        ]
+    }
+]
